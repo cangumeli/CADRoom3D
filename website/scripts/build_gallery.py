@@ -4,7 +4,7 @@
 For each scene in SCENES (page order), reads semantic_meshes/<scene>/meta.json
 and keeps the camera (K, cam_to_world, image size) and the legend categories.
 
-    python3 scripts/build_gallery.py
+    python3 website/scripts/build_gallery.py
 """
 import json
 from pathlib import Path

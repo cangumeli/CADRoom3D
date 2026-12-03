@@ -4,7 +4,7 @@
 Needs poppler's `pdftocairo`. The PDF folder defaults to ../arXiv__CADRoom3D/figures
 next to this repo and can be set with FIGURES_DIR.
 
-    python3 scripts/build_figures.py
+    python3 website/scripts/build_figures.py
 """
 import os
 import pathlib
@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
-FIGS = pathlib.Path(os.environ.get("FIGURES_DIR", SITE.parent / "arXiv__CADRoom3D" / "figures"))
+FIGS = pathlib.Path(os.environ.get("FIGURES_DIR", SITE.parent.parent / "arXiv__CADRoom3D" / "figures"))
 OUT = SITE / "assets"
 TEXT = "12.1566"  # poppler's rendering of the text color #1f2430
 LIGHT_TEXT = "#eceef2"

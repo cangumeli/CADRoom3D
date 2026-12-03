@@ -5,7 +5,7 @@ Runs the slides' compose scripts (video/scripts/compose_{multihyp,retrieval}.py)
 their last frame, with the page background and, in dark mode, vector colors mapped through
 DARK. The video folder defaults to ../video next to this repo and can be set with VIDEO_DIR.
 
-    SLIDE_SCALE=2 ../video/.venv/bin/python scripts/build_slide_figures.py [multihyp] [retrieval]
+    SLIDE_SCALE=2 ../video/.venv/bin/python website/scripts/build_slide_figures.py [multihyp] [retrieval]
 """
 import importlib
 import os
@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
-VIDEO = pathlib.Path(os.environ.get("VIDEO_DIR", SITE.parent / "video"))
+VIDEO = pathlib.Path(os.environ.get("VIDEO_DIR", SITE.parent.parent / "video"))
 OUT = SITE / "assets"
 sys.path.insert(0, str(VIDEO / "scripts"))
 

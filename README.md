@@ -6,4 +6,4 @@ This is a placeholder repository for CADRoom3D. The code will be released in thi
 
 Project page: https://cangumeli.github.io/CADRoom3D/
 
-The project page source is documented in [WEBSITE.md](WEBSITE.md).
+The project page source is documented in [website/README.md](website/README.md).

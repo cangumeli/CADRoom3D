@@ -257,10 +257,14 @@ function buildGallery(scenes, sec) {
   }, { rootMargin: '300px 0px' }).observe(viewerEl);
 }
 
+const MANIFEST = new URL('../gallery.json', import.meta.url);
+const resolve = (path) => new URL(path, MANIFEST).href;
+
 const host = document.getElementById('gallery');
 if (/^https?:$/.test(location.protocol)) {
-  fetch('gallery.json')
+  fetch(MANIFEST)
     .then(r => r.json())
+    .then(scenes => scenes.map(s => ({ ...s, glb: resolve(s.glb), image: resolve(s.image) })))
     .then(scenes => buildGallery(scenes, host))
     .catch(() => { host.textContent = 'Could not load the results gallery.'; });
 }
