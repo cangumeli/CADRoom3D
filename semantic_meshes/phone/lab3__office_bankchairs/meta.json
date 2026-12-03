@@ -1,0 +1,186 @@
+{
+ "source_scene": "/mnt/projects/phd/cangumeli/outputs/data_analysis/figures/wild_lab_pool/lab3__office_bankchairs/scene.json",
+ "frame": "lab3__office_bankchairs",
+ "width": 480,
+ "height": 360,
+ "K": [
+  [
+   374.192409,
+   0.0,
+   240.0
+  ],
+  [
+   0.0,
+   374.192409,
+   180.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "cam_to_world_opencv": [
+  [
+   0.997146129409249,
+   0.07549567275118092,
+   0.0,
+   0.0
+  ],
+  [
+   0.0674549788351268,
+   -0.8909447204545555,
+   -0.44907385909726083,
+   0.0
+  ],
+  [
+   -0.03390313310751674,
+   0.4477922604177081,
+   -0.89349463852644,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "world": "gravity-aligned, +Y up, input camera at the origin, its horizontal forward = -Z, metres",
+ "post_processing": {
+  "source": "pred",
+  "plane_source": "pred",
+  "min_score": 0.5,
+  "classes": [
+   "wall",
+   "floor"
+  ],
+  "fill": true,
+  "frustum_fit": false,
+  "depth_far": null,
+  "seal_floor": false,
+  "plane_overlap": 0.05,
+  "penetration_resolve": {
+   "mode": "planes",
+   "tol": 0.005,
+   "max_plane_shift": 0.5,
+   "min_score": 0.5,
+   "classes": [
+    "wall",
+    "floor"
+   ],
+   "object_source": null,
+   "sources": {
+    "pred": {
+     "planes": 3,
+     "objects": 7,
+     "offsets_cm": [
+      29.2,
+      23.1,
+      7.9
+     ]
+    }
+   }
+  }
+ },
+ "legend": {
+  "objects": {
+   "chair": "#c3e29b",
+   "sofa": "#b9d6ee",
+   "table": "#f4c3cd",
+   "cabinet": "#f4d98a",
+   "bookshelf": "#efe5a8",
+   "bed": "#cdbcec",
+   "bathtub": "#a6dfd6",
+   "display": "#cfd2dc",
+   "trash bin": "#f7c29a",
+   "file cabinet": "#f0cf78",
+   "washer": "#d9d9d9"
+  },
+  "other": "#dedede",
+  "structure": {
+   "wall": "#cbd8ee",
+   "floor": "#e8d3b6",
+   "ceiling": "#e3d7f0"
+  }
+ },
+ "items": [
+  {
+   "file": "objects/pred0_sofa.ply",
+   "kind": "object",
+   "id": "pred0",
+   "category": "sofa",
+   "cad": "04256520/adc4a9767d1c7bae8522c33a9d3f5757",
+   "colour": "#b9d6ee"
+  },
+  {
+   "file": "objects/pred1_chair.ply",
+   "kind": "object",
+   "id": "pred1",
+   "category": "chair",
+   "cad": "03001627/6b64af50e21c0006f91663a74ccd2338",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/pred2_chair.ply",
+   "kind": "object",
+   "id": "pred2",
+   "category": "chair",
+   "cad": "03001627/6b64af50e21c0006f91663a74ccd2338",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/pred3_chair.ply",
+   "kind": "object",
+   "id": "pred3",
+   "category": "chair",
+   "cad": "03001627/6b64af50e21c0006f91663a74ccd2338",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/pred4_trash_bin.ply",
+   "kind": "object",
+   "id": "pred4",
+   "category": "trash bin",
+   "cad": "02747177/45d8951ac1dbf2cbf51f77a6d7299806",
+   "colour": "#f7c29a"
+  },
+  {
+   "file": "objects/pred5_cabinet.ply",
+   "kind": "object",
+   "id": "pred5",
+   "category": "cabinet",
+   "cad": "02933112/46a618f995c1019b15dd7d7985e749c1",
+   "colour": "#f4d98a"
+  },
+  {
+   "file": "objects/pred6_cabinet.ply",
+   "kind": "object",
+   "id": "pred6",
+   "category": "cabinet",
+   "cad": "02933112/10c484963692d3c87d40405e5ee68b4f",
+   "colour": "#f4d98a"
+  },
+  {
+   "file": "planes/00_wall.ply",
+   "kind": "plane",
+   "cls": "wall",
+   "score": 0.8946,
+   "colour": "#cbd8ee"
+  },
+  {
+   "file": "planes/01_wall.ply",
+   "kind": "plane",
+   "cls": "wall",
+   "score": 0.9969,
+   "colour": "#cbd8ee"
+  },
+  {
+   "file": "planes/02_floor.ply",
+   "kind": "plane",
+   "cls": "floor",
+   "score": 0.8637,
+   "colour": "#e8d3b6"
+  }
+ ]
+}

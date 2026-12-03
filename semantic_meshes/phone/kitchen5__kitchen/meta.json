@@ -1,0 +1,169 @@
+{
+ "source_scene": "/mnt/projects/phd/cangumeli/outputs/data_analysis/figures/wild_kitchen/kitchen5__kitchen/scene.json",
+ "frame": "kitchen5__kitchen",
+ "width": 640,
+ "height": 480,
+ "K": [
+  [
+   479.98282,
+   0.0,
+   320.0
+  ],
+  [
+   0.0,
+   479.98282,
+   240.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "cam_to_world_opencv": [
+  [
+   0.9991218991889641,
+   0.0418978586688817,
+   0.0,
+   0.0
+  ],
+  [
+   0.04147598788857781,
+   -0.9890617111836374,
+   -0.14155095866563983,
+   0.0
+  ],
+  [
+   -0.005930682060617693,
+   0.14142666265403261,
+   -0.9899309703715903,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "world": "gravity-aligned, +Y up, input camera at the origin, its horizontal forward = -Z, metres",
+ "post_processing": {
+  "source": "pred",
+  "plane_source": "pred",
+  "min_score": 0.5,
+  "classes": [
+   "wall",
+   "floor"
+  ],
+  "fill": true,
+  "frustum_fit": false,
+  "depth_far": null,
+  "seal_floor": false,
+  "plane_overlap": 0.05,
+  "penetration_resolve": {
+   "mode": "planes",
+   "tol": 0.005,
+   "max_plane_shift": 0.5,
+   "min_score": 0.5,
+   "classes": [
+    "wall",
+    "floor"
+   ],
+   "sources": {
+    "pred": {
+     "planes": 3,
+     "objects": 5,
+     "offsets_cm": [
+      23.1,
+      16.6,
+      19.5
+     ]
+    }
+   }
+  }
+ },
+ "legend": {
+  "objects": {
+   "chair": "#c3e29b",
+   "sofa": "#b9d6ee",
+   "table": "#f4c3cd",
+   "cabinet": "#f4d98a",
+   "bookshelf": "#efe5a8",
+   "bed": "#cdbcec",
+   "bathtub": "#a6dfd6",
+   "display": "#cfd2dc",
+   "trash bin": "#f7c29a",
+   "file cabinet": "#f0cf78",
+   "washer": "#d9d9d9"
+  },
+  "other": "#dedede",
+  "structure": {
+   "wall": "#cbd8ee",
+   "floor": "#e8d3b6",
+   "ceiling": "#e3d7f0"
+  }
+ },
+ "items": [
+  {
+   "file": "objects/pred0_cabinet.ply",
+   "kind": "object",
+   "id": "pred0",
+   "category": "cabinet",
+   "cad": "02933112/225905a8841620d7f6fe1e625c287cfa",
+   "colour": "#f4d98a"
+  },
+  {
+   "file": "objects/pred1_cabinet.ply",
+   "kind": "object",
+   "id": "pred1",
+   "category": "cabinet",
+   "cad": "02933112/d599d283cc1d2615a7547743355554a7",
+   "colour": "#f4d98a"
+  },
+  {
+   "file": "objects/pred2_cabinet.ply",
+   "kind": "object",
+   "id": "pred2",
+   "category": "cabinet",
+   "cad": "02933112/76ee9167548caf224983f386c1ce1710",
+   "colour": "#f4d98a"
+  },
+  {
+   "file": "objects/pred3_cabinet.ply",
+   "kind": "object",
+   "id": "pred3",
+   "category": "cabinet",
+   "cad": "02933112/382b6f8e93e1f576149dc0f3c5ce899e",
+   "colour": "#f4d98a"
+  },
+  {
+   "file": "objects/pred4_cabinet.ply",
+   "kind": "object",
+   "id": "pred4",
+   "category": "cabinet",
+   "cad": "02933112/148180c71c8ad4e3a1bfe809f99d2951",
+   "colour": "#f4d98a"
+  },
+  {
+   "file": "planes/00_wall.ply",
+   "kind": "plane",
+   "cls": "wall",
+   "score": 0.99,
+   "colour": "#cbd8ee"
+  },
+  {
+   "file": "planes/01_floor.ply",
+   "kind": "plane",
+   "cls": "floor",
+   "score": 0.9431,
+   "colour": "#e8d3b6"
+  },
+  {
+   "file": "planes/02_wall.ply",
+   "kind": "plane",
+   "cls": "wall",
+   "score": 0.9878,
+   "colour": "#cbd8ee"
+  }
+ ]
+}

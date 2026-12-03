@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CADRoom3D</title>
+  <meta name="description" content="CADRoom3D: One Image, Shared Geometry, Structured Rooms">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="logos">
+      <a class="tum" href="https://www.tum.de" aria-label="Technical University of Munich">
+        <svg viewBox="-16.014 -31 408.16 212.46684" role="img" aria-hidden="true">
+          <path fill="currentColor" d="m 140.54052,-31 v 173.32822 h 44.72985 V -31 H 392.146 V 181.46685 H 353.00738 V 8.138629 H 308.2775 V 181.46685 H 269.13887 V 8.138629 H 224.40902 V 181.46685 H 101.4019 V 8.138629 H 62.26327 V 181.46685 H 23.12462 V 8.138629 H -16.014 V -31 Z"/>
+        </svg>
+      </a>
+      <a class="mcml" href="https://mcml.ai" aria-label="Munich Center for Machine Learning">
+        <svg viewBox="0 0 1460 217" role="img" aria-hidden="true">
+          <path fill="currentColor" d="M54 0h109v54h-109z M217 0h108v54h-108z M487 0h216v54h-216z M811 0h108v54h-108z M973 0h108v54h-108z M1189 0h55v54h-55z M0 54h55v108h-55z M163 54h54v108h-54z M325 54h54v108h-54z M433 54h54v108h-54z M757 54h54v108h-54z M919 54h54v108h-54z M1081 54h54v108h-54z M1189 54h55v108h-55z M0 162h55v54h-55z M163 162h54v54h-54z M325 162h54v54h-54z M487 162h216v54h-216z M757 162h54v54h-54z M919 162h54v54h-54z M1081 162h54v54h-54z M1243 162h217v54h-217z M487 216h216v1h-216z M1243 216h216v1h-216z"/>
+        </svg>
+      </a>
+    </div>
+    <div class="header-tools">
+      <nav class="toc" id="toc" aria-label="Page contents">
+        <button class="toc-btn" id="toc-btn" type="button" aria-expanded="false" aria-controls="toc-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+          <span>Contents</span>
+        </button>
+        <ul class="toc-menu" id="toc-menu">
+          <li><a href="#top">Overview</a></li>
+          <li><a href="#abstract-title">Abstract</a></li>
+          <li><a href="#video-title">Video</a></li>
+          <li><a href="#method-title">Method</a></li>
+          <li><a href="#results-title">Results</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <h1>
+        <span class="name">CADRoom3D</span>
+        <span class="sub">One Image, Shared Geometry, Structured Rooms</span>
+      </h1>
+      <ul class="authors">
+        <li><a href="https://www.cangumeli.com/">Can Gümeli</a><sup>1</sup></li>
+        <li><a href="https://colin-de.github.io/">Weihang Li</a><sup>1,2</sup></li>
+        <li><a href="https://scholar.google.com/citations?user=i8icUHYAAAAJ&amp;hl=it">Luca Collorone</a><sup>1</sup></li>
+        <li><a href="https://www.asg.ed.tum.de/pf/team/benjamin-busam/">Benjamin Busam</a><sup>1,2</sup></li>
+      </ul>
+      <ul class="affiliations">
+        <li><sup>1</sup><a href="https://www.tum.de">Technical University of Munich</a></li>
+        <li><sup>2</sup><a href="https://mcml.ai">Munich Center for Machine Learning (MCML)</a></li>
+      </ul>
+      <ul class="links">
+        <li>
+          <a class="link-btn" href="#" aria-label="arXiv abstract (link coming)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            arXiv (abs)
+          </a>
+        </li>
+        <li>
+          <a class="link-btn" href="#" aria-label="arXiv PDF (link coming)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            arXiv (PDF)
+          </a>
+        </li>
+        <li>
+          <a class="link-btn" href="https://youtu.be/uFHL2xztvyY" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>
+            Video
+          </a>
+        </li>
+        <li>
+          <a class="link-btn is-soon" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+            Code <span class="soon">(coming soon)</span>
+          </a>
+        </li>
+      </ul>
+      <figure class="fig">
+        <img class="img-light" src="assets/teaser-light.svg" alt="CADRoom3D overview: from an RGB image and a CAD database to CAD objects and room structure" width="1024" height="396">
+        <img class="img-dark" src="assets/teaser-dark.svg" alt="" aria-hidden="true" width="1024" height="396">
+        <figcaption><b>CADRoom3D at a Glance.</b> Given an RGB image and its estimated instance masks, CADRoom3D encodes the image once with a feed-forward geometry transformer to get shared geometry and features. For each object, it retrieves a CAD model from the scene database and regresses its 9-DoF pose. In the same pass, it predicts bounded planes for the visible walls and floors.</figcaption>
+      </figure>
+
+      <section class="abstract" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>CADRoom3D recovers CAD objects and room structure from a single image in a feed-forward manner. The result is a compact 3D representation of the scene in the image. Using shared scene-wide geometric features, CADRoom3D performs object-normalized pose regression and produces CAD retrieval embeddings and plane sets. Lightweight heads sit on top of a feed-forward geometry transformer that serves as the image-level backbone. To exploit retrieved shape information while accommodating imperfect matches, we combine CAD-free and CAD-conditioned pose hypotheses at little additional cost. On ScanNet, CADRoom3D improves the state of the art from 21.0% to 35.4% in retrieval-aware alignment accuracy and from 50.5% to 69.6% in camera-frustum plane AP. Our CAD alignment generalizes zero-shot, and our pose regression heads outperform state-of-the-art CAD-free and CAD-conditioned pose estimators. CADRoom3D is fast, running in 63&nbsp;ms (excluding segmentation) for an image containing 8 objects.</p>
+      </section>
+
+      <section class="section" aria-labelledby="video-title">
+        <h2 id="video-title">Video</h2>
+        <div class="video" data-youtube="uFHL2xztvyY">
+          <a class="video-link" href="https://youtu.be/uFHL2xztvyY" target="_blank" rel="noopener" aria-label="Play the CADRoom3D video">
+            <img src="assets/video_cover.jpg" alt="CADRoom3D video cover" width="1920" height="1080"><span class="play"></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="method-title">
+        <h2 id="method-title">Method</h2>
+        <figure class="fig">
+          <img class="img-light" src="assets/method-light.svg" alt="CADRoom3D method diagram: image encoding, object heads, plane set prediction and output" width="1377" height="351" loading="lazy">
+          <img class="img-dark" src="assets/method-dark.svg" alt="" aria-hidden="true" width="1377" height="351" loading="lazy">
+          <figcaption><b>Method Overview.</b> CADRoom3D encodes the image once with DINOv2 <a class="cite" href="https://arxiv.org/abs/2304.07193" target="_blank" rel="noopener">(Oquab et al., 2024)</a> and MapAnything <a class="cite" href="https://arxiv.org/abs/2509.13414" target="_blank" rel="noopener">(Keetha et al., 2026)</a>, which gives metric depth and scene features. For each segmented object, it reads out region features with RoIAlign <a class="cite" href="https://arxiv.org/abs/1703.06870" target="_blank" rel="noopener">(He et al., 2017)</a>. Head&nbsp;1 maps them to a 9-DoF pose &#10216;t,&nbsp;q,&nbsp;s&#10217; and a retrieval embedding, which selects a CAD model from the scene database. Head&nbsp;2 takes the features of the retrieved CAD model and predicts an additional, retrieval-augmented pose. In parallel, a plane set transformer decodes the walls and floors from the same scene features.</figcaption>
+        </figure>
+
+        <details class="method-details">
+          <summary>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            Further Method Details
+          </summary>
+          <div class="subsection">
+            <h3 id="method-normalized">Normalized Robust Regression</h3>
+            <p class="section-text">Each object's predicted depth points are centered at their centroid <i>c<sub>i</sub></i> and scaled by a robust radius <i>&gamma;<sub>i</sub></i> (their 98% distance quantile), and the heads regress translation and extents in this unit frame before mapping them back to metric space.</p>
+            <div class="eq" role="math" aria-label="p hat equals p minus c i over gamma i; t i equals gamma i times t hat i plus c i; s i equals gamma i times s hat i">
+              <i>p&#770;</i> = (<i>p</i> &minus; <i>c<sub>i</sub></i>) / <i>&gamma;<sub>i</sub></i>,&emsp;
+              <i>t<sub>i</sub></i> = <i>&gamma;<sub>i</sub></i>&#8201;<i>t&#770;<sub>i</sub></i> + <i>c<sub>i</sub></i>,&emsp;
+              <i>s<sub>i</sub></i> = <i>&gamma;<sub>i</sub></i>&#8201;<i>s&#770;<sub>i</sub></i>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h3 id="method-multihyp">Multi-Hypothesis Pose Estimation</h3>
+            <p class="section-text">Since Head&nbsp;2 is trained with both annotated and random CADs, conditioning it on random ShapeNet <a class="cite" href="https://arxiv.org/abs/1512.03012" target="_blank" rel="noopener">(Chang et al., 2015)</a> CADs of the same category gives additional pose hypotheses without a probabilistic or generative model.</p>
+            <figure class="fig">
+              <img class="img-light" src="assets/multihyp-light.webp" alt="Multi-hypothesis pose estimation: Head 1 gives a CAD-free pose; Head 2 gives one pose per conditioning CAD, the retrieved chair and two random ShapeNet chairs" width="2400" height="1255" loading="lazy">
+              <img class="img-dark" src="assets/multihyp-dark.webp" alt="" aria-hidden="true" width="2400" height="1255" loading="lazy">
+            </figure>
+          </div>
+
+          <div class="subsection">
+            <h3 id="method-multiret">Multi-Hypothesis Retrieval</h3>
+            <p class="section-text">Each object gets an embedding retrieval from Head&nbsp;1 and a geometric retrieval that places every candidate CAD with Head&nbsp;2's pose and compares it to the predicted depth points. Head&nbsp;2's match probability selects the more confident one, with no threshold and no extra training.</p>
+            <figure class="fig">
+              <img class="img-light" src="assets/retrieval-light.webp" alt="Multiple retrieval hypotheses for a chair: one CAD from the Head 1 embedding and one from depth points and the Head 2 pose; the correct one is auto-selected" width="2400" height="644" loading="lazy">
+              <img class="img-dark" src="assets/retrieval-dark.webp" alt="" aria-hidden="true" width="2400" height="644" loading="lazy">
+            </figure>
+          </div>
+        </details>
+      </section>
+
+      <section class="results" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <p class="lead">Each scene is reconstructed from the single image shown in the camera frustum. Select a thumbnail to explore its 3D reconstruction.</p>
+        <div id="gallery"></div>
+        <details class="method-details" id="quantitative">
+          <summary>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            Quantitative Results
+          </summary>
+          <div class="qt-grid">
+            <figure class="qt">
+              <h3>CAD Alignment on ScanNet</h3>
+              <div class="qt-scroll">
+                <table>
+                  <thead>
+                    <tr><th rowspan="2">Method</th><th rowspan="2">#Hyp.</th><th colspan="2">Alignment</th><th colspan="2">Retrieval-Aware</th></tr>
+                    <tr><th>class</th><th>inst.</th><th>class</th><th>inst.</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>ROCA <a class="cite" href="https://arxiv.org/abs/2112.01988" target="_blank" rel="noopener">(G&uuml;meli et al., 2022)</a></td><td>1</td><td>21.6</td><td>27.0</td><td>12.2</td><td>15.7</td></tr>
+                    <tr><td>SPARC <a class="cite" href="https://arxiv.org/abs/2210.01044" target="_blank" rel="noopener">(Langer et al., 2022)</a></td><td>1</td><td><u>29.0</u></td><td><u>34.4</u></td><td><u>21.0</u></td><td><u>24.0</u></td></tr>
+                    <tr><td>SUFLECA <a class="cite" href="https://arxiv.org/abs/2607.15058" target="_blank" rel="noopener">(Ejaz et al., 2026)</a></td><td>1</td><td>24.7</td><td>27.4</td><td>20.0</td><td>21.9</td></tr>
+                    <tr class="ours"><td>CADRoom3D</td><td>1</td><td><b>44.8</b></td><td><b>48.9</b></td><td><b>35.4</b></td><td><b>37.4</b></td></tr>
+                  </tbody>
+                  <tbody class="grp">
+                    <tr><td>DiffCAD <a class="cite" href="https://arxiv.org/abs/2311.18610" target="_blank" rel="noopener">(Gao et al., 2024)</a></td><td>8</td><td>28.8</td><td>32.7</td><td>20.8</td><td>22.0</td></tr>
+                    <tr class="ours"><td>CADRoom3D</td><td>8</td><td><b>46.8</b></td><td><b>51.4</b></td><td><b>42.0</b></td><td><b>45.3</b></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <figcaption>Accuracy (%) on ScanNet <a class="cite" href="https://arxiv.org/abs/1702.04405" target="_blank" rel="noopener">(Dai et al., 2017)</a>, class and instance averages over nine classes. With 8 hypotheses, an object counts if any hypothesis is correct.</figcaption>
+            </figure>
+
+            <figure class="qt">
+              <h3>Zero-Shot CAD Alignment</h3>
+              <div class="qt-scroll">
+                <table>
+                  <thead>
+                    <tr><th rowspan="2">Method</th><th colspan="2">Pix3D</th><th colspan="2">SCRREAM</th></tr>
+                    <tr><th>Align.</th><th>Retr.</th><th>Align.</th><th>Retr.</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>SPARC <a class="cite" href="https://arxiv.org/abs/2210.01044" target="_blank" rel="noopener">(Langer et al., 2022)</a></td><td>13.2</td><td>2.4</td><td>32.0</td><td>26.9</td></tr>
+                    <tr><td>DiffCAD <a class="cite" href="https://arxiv.org/abs/2311.18610" target="_blank" rel="noopener">(Gao et al., 2024)</a></td><td><u>28.1</u></td><td><u>11.6</u></td><td>20.7</td><td>18.6</td></tr>
+                    <tr><td>SUFLECA <a class="cite" href="https://arxiv.org/abs/2607.15058" target="_blank" rel="noopener">(Ejaz et al., 2026)</a></td><td>&ndash;</td><td>&ndash;</td><td><u>41.2</u></td><td><u>35.8</u></td></tr>
+                    <tr class="ours"><td>CADRoom3D</td><td><b>54.3</b></td><td><b>25.0</b></td><td><b>68.0</b></td><td><b>59.6</b></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <figcaption>Class-average alignment and retrieval-aware accuracy (%) on Pix3D <a class="cite" href="https://arxiv.org/abs/1804.04610" target="_blank" rel="noopener">(Sun et al., 2018)</a> and SCRREAM <a class="cite" href="https://arxiv.org/abs/2410.22715" target="_blank" rel="noopener">(Jung et al., 2024)</a>. SUFLECA trains on Pix3D, so it is not evaluated there.</figcaption>
+            </figure>
+
+            <figure class="qt">
+              <h3>Object Pose Estimation on ScanNet</h3>
+              <div class="qt-scroll">
+                <table class="qt-pose">
+                  <thead>
+                    <tr><th colspan="2">CAD-free 9-DoF</th><th colspan="2">CAD-based 6-DoF</th></tr>
+                    <tr><th>Method</th><th>Pose acc.</th><th>Method</th><th>Pose acc.</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>OPT-Pose <a class="cite" href="https://arxiv.org/abs/2603.23370" target="_blank" rel="noopener">(Li et al., 2026)</a></td><td>35.7</td><td>WAPR <a class="cite" href="https://arxiv.org/abs/2610.09535" target="_blank" rel="noopener">(Wang et al., 2026)</a></td><td>45.6</td></tr>
+                    <tr class="ours"><td>Head&nbsp;1 (Ours)</td><td><b>44.4</b></td><td>Head&nbsp;2 (Ours)</td><td><b>60.4</b></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <figcaption>Pose accuracy (%) with ground-truth segments. In the 6-DoF setting, both methods use ground-truth depth and scale.</figcaption>
+            </figure>
+
+            <figure class="qt">
+              <h3>Room Structure on ScanNet</h3>
+              <div class="qt-scroll">
+                <table>
+                  <thead>
+                    <tr><th>Method</th><th>AP<sub>full</sub></th><th>AP<sub>frustum</sub></th><th>AP<sub>loc</sub></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>PlaneRCNN <a class="cite" href="https://arxiv.org/abs/1812.04072" target="_blank" rel="noopener">(Liu et al., 2019)</a></td><td>40.1</td><td>46.6</td><td>53.2</td></tr>
+                    <tr><td>PlaneRecTR++ <a class="cite" href="https://arxiv.org/abs/2307.13756" target="_blank" rel="noopener">(Shi et al., 2025)</a></td><td>37.4</td><td>44.9</td><td>52.7</td></tr>
+                    <tr><td>Plane fitting</td><td>42.5</td><td>50.5</td><td>57.2</td></tr>
+                    <tr class="ours"><td>CADRoom3D</td><td><b>68.5</b></td><td><b>69.6</b></td><td><b>70.8</b></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <figcaption>Wall and floor AP: full planes, frustum-clipped planes, and normal and offset only.</figcaption>
+            </figure>
+
+            <figure class="qt qt-last">
+              <h3>Timing</h3>
+              <div class="qt-scroll">
+                <table>
+                  <thead>
+                    <tr><th>Method</th><th>#Hyp.</th><th>1 obj.</th><th>8 obj.</th><th>16 obj.</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>SPARC <a class="cite" href="https://arxiv.org/abs/2210.01044" target="_blank" rel="noopener">(Langer et al., 2022)</a></td><td>1</td><td><b>53&nbsp;ms</b></td><td>267&nbsp;ms</td><td>508&nbsp;ms</td></tr>
+                    <tr><td>SUFLECA <a class="cite" href="https://arxiv.org/abs/2607.15058" target="_blank" rel="noopener">(Ejaz et al., 2026)</a></td><td>1</td><td>195&nbsp;ms</td><td>2,500&nbsp;ms</td><td>4,800&nbsp;ms</td></tr>
+                    <tr class="ours"><td>CADRoom3D</td><td>1</td><td>59&nbsp;ms</td><td><b>63&nbsp;ms</b></td><td><b>69&nbsp;ms</b></td></tr>
+                  </tbody>
+                  <tbody class="grp">
+                    <tr><td>DiffCAD <a class="cite" href="https://arxiv.org/abs/2311.18610" target="_blank" rel="noopener">(Gao et al., 2024)</a></td><td>8</td><td>43,000&nbsp;ms</td><td>285,000&nbsp;ms</td><td>443,000&nbsp;ms</td></tr>
+                    <tr class="ours"><td>CADRoom3D</td><td>8</td><td><b>60&nbsp;ms</b></td><td><b>75&nbsp;ms</b></td><td><b>91&nbsp;ms</b></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <figcaption>Runtime per image on an RTX 3090 Ti for scenes with 1, 8 and 16 objects.</figcaption>
+            </figure>
+          </div>
+        </details>
+      </section>
+    </section>
+  </main>
+
+  <footer>© 2026 CADRoom3D authors</footer>
+
+  <script src="js/main.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="js/gallery.js"></script>
+</body>
+</html>

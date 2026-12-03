@@ -1,0 +1,206 @@
+{
+ "source_scene": "/mnt/projects/phd/cangumeli/outputs/data_analysis/figures/staged_crowded/scene0665_00__000100/scene.json",
+ "frame": "scene0665_00__000100",
+ "width": 480,
+ "height": 360,
+ "K": [
+  [
+   432.69,
+   0.0,
+   242.08
+  ],
+  [
+   0.0,
+   433.19,
+   179.11
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "cam_to_world_opencv": [
+  [
+   0.9998640062446653,
+   -0.01649148314639498,
+   8.673617379884035e-19,
+   0.0
+  ],
+  [
+   -0.014859007815535556,
+   -0.9008884738489936,
+   -0.4337962281679832,
+   0.0
+  ],
+  [
+   0.007153943185802007,
+   0.4337372345898646,
+   -0.9010110057192593,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "world": "gravity-aligned, +Y up, input camera at the origin, its horizontal forward = -Z, metres",
+ "post_processing": {
+  "source": "pred",
+  "plane_source": "pred",
+  "min_score": 0.5,
+  "classes": [
+   "wall",
+   "floor"
+  ],
+  "fill": true,
+  "frustum_fit": false,
+  "depth_far": null,
+  "seal_floor": false,
+  "plane_overlap": 0.05,
+  "penetration_resolve": {
+   "mode": "planes",
+   "tol": 0.005,
+   "max_plane_shift": 0.5,
+   "min_score": 0.5,
+   "classes": [
+    "wall",
+    "floor"
+   ],
+   "sources": {
+    "gt": {
+     "planes": 0,
+     "objects": 10,
+     "offsets_cm": []
+    },
+    "pred": {
+     "planes": 2,
+     "objects": 10,
+     "offsets_cm": [
+      0.0,
+      3.0
+     ]
+    }
+   }
+  }
+ },
+ "legend": {
+  "objects": {
+   "chair": "#c3e29b",
+   "sofa": "#b9d6ee",
+   "table": "#f4c3cd",
+   "cabinet": "#f4d98a",
+   "bookshelf": "#efe5a8",
+   "bed": "#cdbcec",
+   "bathtub": "#a6dfd6",
+   "display": "#cfd2dc",
+   "trash bin": "#f7c29a",
+   "file cabinet": "#f0cf78",
+   "washer": "#d9d9d9"
+  },
+  "other": "#dedede",
+  "structure": {
+   "wall": "#cbd8ee",
+   "floor": "#e8d3b6",
+   "ceiling": "#e3d7f0"
+  }
+ },
+ "items": [
+  {
+   "file": "objects/pred0_chair.ply",
+   "kind": "object",
+   "id": "pred0",
+   "category": "chair",
+   "cad": "03001627/91dbbc203e8562e6238f27554ec73a59",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/pred1_chair.ply",
+   "kind": "object",
+   "id": "pred1",
+   "category": "chair",
+   "cad": "03001627/a565a80b093f12005481bf9052f50100",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/pred2_table.ply",
+   "kind": "object",
+   "id": "pred2",
+   "category": "table",
+   "cad": "04379243/9eb1ec4c70696799851f4ba6aaedaaa8",
+   "colour": "#f4c3cd"
+  },
+  {
+   "file": "objects/pred3_chair.ply",
+   "kind": "object",
+   "id": "pred3",
+   "category": "chair",
+   "cad": "03001627/4bc5a889b3ef967b9de7cc399bc9b2b3",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/pred4_chair.ply",
+   "kind": "object",
+   "id": "pred4",
+   "category": "chair",
+   "cad": "03001627/91dbbc203e8562e6238f27554ec73a59",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/pred5_chair.ply",
+   "kind": "object",
+   "id": "pred5",
+   "category": "chair",
+   "cad": "03001627/4bc5a889b3ef967b9de7cc399bc9b2b3",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/pred6_chair.ply",
+   "kind": "object",
+   "id": "pred6",
+   "category": "chair",
+   "cad": "03001627/91dbbc203e8562e6238f27554ec73a59",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/pred7_chair.ply",
+   "kind": "object",
+   "id": "pred7",
+   "category": "chair",
+   "cad": "03001627/91dbbc203e8562e6238f27554ec73a59",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/pred8_chair.ply",
+   "kind": "object",
+   "id": "pred8",
+   "category": "chair",
+   "cad": "03001627/91dbbc203e8562e6238f27554ec73a59",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/pred9_table.ply",
+   "kind": "object",
+   "id": "pred9",
+   "category": "table",
+   "cad": "04379243/59a2490719d49a25aaf15b62af6b513f",
+   "colour": "#f4c3cd"
+  },
+  {
+   "file": "planes/00_wall.ply",
+   "kind": "plane",
+   "cls": "wall",
+   "score": 0.995,
+   "colour": "#cbd8ee"
+  },
+  {
+   "file": "planes/01_floor.ply",
+   "kind": "plane",
+   "cls": "floor",
+   "score": 0.745,
+   "colour": "#e8d3b6"
+  }
+ ]
+}

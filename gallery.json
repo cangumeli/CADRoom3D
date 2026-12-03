@@ -1,0 +1,675 @@
+[
+ {
+  "id": "teaser_scene0549_00__000100",
+  "glb": "semantic_meshes/scannet/teaser_scene0549_00__000100/scene.glb",
+  "image": "semantic_meshes/scannet/teaser_scene0549_00__000100/image.jpg",
+  "width": 480,
+  "height": 360,
+  "K": [
+   [
+    438.23,
+    0.0,
+    239.9
+   ],
+   [
+    0.0,
+    438.23,
+    179.91
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.9996923258985597,
+    0.02480430485880314,
+    0.0,
+    0.0
+   ],
+   [
+    0.020858990077777105,
+    -0.8406836001028797,
+    -0.5411247425973026,
+    0.0
+   ],
+   [
+    -0.01342222308202487,
+    0.5409582525283568,
+    -0.840942336280558,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "categories": [
+   {
+    "name": "sofa",
+    "colour": "#b9d6ee",
+    "kind": "object"
+   },
+   {
+    "name": "table",
+    "colour": "#f4c3cd",
+    "kind": "object"
+   },
+   {
+    "name": "chair",
+    "colour": "#c3e29b",
+    "kind": "object"
+   },
+   {
+    "name": "wall",
+    "colour": "#cbd8ee",
+    "kind": "plane"
+   },
+   {
+    "name": "floor",
+    "colour": "#e8d3b6",
+    "kind": "plane"
+   }
+  ]
+ },
+ {
+  "id": "scene0356_02__000800",
+  "glb": "semantic_meshes/scannet/scene0356_02__000800/scene.glb",
+  "image": "semantic_meshes/scannet/scene0356_02__000800/image.jpg",
+  "width": 480,
+  "height": 360,
+  "K": [
+   [
+    432.69,
+    0.0,
+    242.08
+   ],
+   [
+    0.0,
+    433.19,
+    179.11
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.9969266815507078,
+    -0.07834022984580452,
+    0.0,
+    0.0
+   ],
+   [
+    -0.07095201728838349,
+    -0.9029072200051087,
+    -0.4239391032982863,
+    0.0
+   ],
+   [
+    0.033211486793012016,
+    0.4226362034307433,
+    -0.9056906959302634,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "categories": [
+   {
+    "name": "bed",
+    "colour": "#cdbcec",
+    "kind": "object"
+   },
+   {
+    "name": "table",
+    "colour": "#f4c3cd",
+    "kind": "object"
+   },
+   {
+    "name": "chair",
+    "colour": "#c3e29b",
+    "kind": "object"
+   },
+   {
+    "name": "wall",
+    "colour": "#cbd8ee",
+    "kind": "plane"
+   },
+   {
+    "name": "floor",
+    "colour": "#e8d3b6",
+    "kind": "plane"
+   }
+  ]
+ },
+ {
+  "id": "scene0599_01__000400",
+  "glb": "semantic_meshes/scannet/scene0599_01__000400/scene.glb",
+  "image": "semantic_meshes/scannet/scene0599_01__000400/image.jpg",
+  "width": 480,
+  "height": 360,
+  "K": [
+   [
+    435.19,
+    0.0,
+    239.9
+   ],
+   [
+    0.0,
+    435.19,
+    179.91
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.9980889909162565,
+    0.06179293011153673,
+    0.0,
+    0.0
+   ],
+   [
+    0.05545002030874001,
+    -0.8956373280299185,
+    -0.4413151616330315,
+    0.0
+   ],
+   [
+    -0.02727015693995145,
+    0.44047180435035704,
+    -0.8973521761899346,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "categories": [
+   {
+    "name": "chair",
+    "colour": "#c3e29b",
+    "kind": "object"
+   },
+   {
+    "name": "table",
+    "colour": "#f4c3cd",
+    "kind": "object"
+   },
+   {
+    "name": "display",
+    "colour": "#cfd2dc",
+    "kind": "object"
+   },
+   {
+    "name": "wall",
+    "colour": "#cbd8ee",
+    "kind": "plane"
+   },
+   {
+    "name": "floor",
+    "colour": "#e8d3b6",
+    "kind": "plane"
+   }
+  ]
+ },
+ {
+  "id": "scene0645_02__000100",
+  "glb": "semantic_meshes/scannet/scene0645_02__000100/scene.glb",
+  "image": "semantic_meshes/scannet/scene0645_02__000100/image.jpg",
+  "width": 480,
+  "height": 360,
+  "K": [
+   [
+    434.98,
+    0.0,
+    239.36
+   ],
+   [
+    0.0,
+    434.05,
+    182.2
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.9995504706231301,
+    -0.029980938562344527,
+    -1.734723475976807e-18,
+    0.0
+   ],
+   [
+    -0.027369992752084755,
+    -0.9125027583578953,
+    -0.40815389191576185,
+    0.0
+   ],
+   [
+    0.012236836757508265,
+    0.40797041475106194,
+    -0.9129131396326906,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "categories": [
+   {
+    "name": "bed",
+    "colour": "#cdbcec",
+    "kind": "object"
+   },
+   {
+    "name": "table",
+    "colour": "#f4c3cd",
+    "kind": "object"
+   },
+   {
+    "name": "wall",
+    "colour": "#cbd8ee",
+    "kind": "plane"
+   },
+   {
+    "name": "floor",
+    "colour": "#e8d3b6",
+    "kind": "plane"
+   }
+  ]
+ },
+ {
+  "id": "scene0665_00__000100",
+  "glb": "semantic_meshes/scannet/scene0665_00__000100/scene.glb",
+  "image": "semantic_meshes/scannet/scene0665_00__000100/image.jpg",
+  "width": 480,
+  "height": 360,
+  "K": [
+   [
+    432.69,
+    0.0,
+    242.08
+   ],
+   [
+    0.0,
+    433.19,
+    179.11
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.9998640062446653,
+    -0.01649148314639498,
+    8.673617379884035e-19,
+    0.0
+   ],
+   [
+    -0.014859007815535556,
+    -0.9008884738489936,
+    -0.4337962281679832,
+    0.0
+   ],
+   [
+    0.007153943185802007,
+    0.4337372345898646,
+    -0.9010110057192593,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "categories": [
+   {
+    "name": "chair",
+    "colour": "#c3e29b",
+    "kind": "object"
+   },
+   {
+    "name": "table",
+    "colour": "#f4c3cd",
+    "kind": "object"
+   },
+   {
+    "name": "wall",
+    "colour": "#cbd8ee",
+    "kind": "plane"
+   },
+   {
+    "name": "floor",
+    "colour": "#e8d3b6",
+    "kind": "plane"
+   }
+  ]
+ },
+ {
+  "id": "kitchen5__kitchen",
+  "glb": "semantic_meshes/phone/kitchen5__kitchen/scene.glb",
+  "image": "semantic_meshes/phone/kitchen5__kitchen/image.jpg",
+  "width": 640,
+  "height": 480,
+  "K": [
+   [
+    479.98282,
+    0.0,
+    320.0
+   ],
+   [
+    0.0,
+    479.98282,
+    240.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.9991218991889641,
+    0.0418978586688817,
+    0.0,
+    0.0
+   ],
+   [
+    0.04147598788857781,
+    -0.9890617111836374,
+    -0.14155095866563983,
+    0.0
+   ],
+   [
+    -0.005930682060617693,
+    0.14142666265403261,
+    -0.9899309703715903,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "categories": [
+   {
+    "name": "cabinet",
+    "colour": "#f4d98a",
+    "kind": "object"
+   },
+   {
+    "name": "wall",
+    "colour": "#cbd8ee",
+    "kind": "plane"
+   },
+   {
+    "name": "floor",
+    "colour": "#e8d3b6",
+    "kind": "plane"
+   }
+  ]
+ },
+ {
+  "id": "lab3__office_bankchairs",
+  "glb": "semantic_meshes/phone/lab3__office_bankchairs/scene.glb",
+  "image": "semantic_meshes/phone/lab3__office_bankchairs/image.jpg",
+  "width": 480,
+  "height": 360,
+  "K": [
+   [
+    374.192409,
+    0.0,
+    240.0
+   ],
+   [
+    0.0,
+    374.192409,
+    180.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.997146129409249,
+    0.07549567275118092,
+    0.0,
+    0.0
+   ],
+   [
+    0.0674549788351268,
+    -0.8909447204545555,
+    -0.44907385909726083,
+    0.0
+   ],
+   [
+    -0.03390313310751674,
+    0.4477922604177081,
+    -0.89349463852644,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "categories": [
+   {
+    "name": "sofa",
+    "colour": "#b9d6ee",
+    "kind": "object"
+   },
+   {
+    "name": "chair",
+    "colour": "#c3e29b",
+    "kind": "object"
+   },
+   {
+    "name": "trash bin",
+    "colour": "#f7c29a",
+    "kind": "object"
+   },
+   {
+    "name": "cabinet",
+    "colour": "#f4d98a",
+    "kind": "object"
+   },
+   {
+    "name": "wall",
+    "colour": "#cbd8ee",
+    "kind": "plane"
+   },
+   {
+    "name": "floor",
+    "colour": "#e8d3b6",
+    "kind": "plane"
+   }
+  ]
+ },
+ {
+  "id": "office3__office",
+  "glb": "semantic_meshes/phone/office3__office/scene.glb",
+  "image": "semantic_meshes/phone/office3__office/image.jpg",
+  "width": 640,
+  "height": 480,
+  "K": [
+   [
+    478.823562,
+    0.0,
+    320.0
+   ],
+   [
+    0.0,
+    478.823562,
+    240.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.999953049437247,
+    0.009690145569105791,
+    0.0,
+    0.0
+   ],
+   [
+    0.009223000411516453,
+    -0.9517470424655263,
+    -0.3067450136865027,
+    0.0
+   ],
+   [
+    -0.0029724038352195595,
+    0.30673061183548844,
+    -0.9517917296228556,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "categories": [
+   {
+    "name": "chair",
+    "colour": "#c3e29b",
+    "kind": "object"
+   },
+   {
+    "name": "table",
+    "colour": "#f4c3cd",
+    "kind": "object"
+   },
+   {
+    "name": "display",
+    "colour": "#cfd2dc",
+    "kind": "object"
+   },
+   {
+    "name": "wall",
+    "colour": "#cbd8ee",
+    "kind": "plane"
+   },
+   {
+    "name": "floor",
+    "colour": "#e8d3b6",
+    "kind": "plane"
+   }
+  ]
+ },
+ {
+  "id": "bedroom2__bedroom_hotel",
+  "glb": "semantic_meshes/phone/bedroom2__bedroom_hotel/scene.glb",
+  "image": "semantic_meshes/phone/bedroom2__bedroom_hotel/image.jpg",
+  "width": 640,
+  "height": 480,
+  "K": [
+   [
+    477.909582,
+    0.0,
+    320.0
+   ],
+   [
+    0.0,
+    477.909582,
+    240.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.998705514816988,
+    0.050865456590252704,
+    1.734723475976807e-18,
+    0.0
+   ],
+   [
+    0.04987397941708776,
+    -0.9792385958697838,
+    -0.19647991891304892,
+    0.0
+   ],
+   [
+    -0.009994040786328059,
+    0.19622557856925657,
+    -0.9805078487518198,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "categories": [
+   {
+    "name": "bed",
+    "colour": "#cdbcec",
+    "kind": "object"
+   },
+   {
+    "name": "cabinet",
+    "colour": "#f4d98a",
+    "kind": "object"
+   },
+   {
+    "name": "wall",
+    "colour": "#cbd8ee",
+    "kind": "plane"
+   },
+   {
+    "name": "floor",
+    "colour": "#e8d3b6",
+    "kind": "plane"
+   }
+  ]
+ }
+]
