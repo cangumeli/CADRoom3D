@@ -671,5 +671,82 @@
     "kind": "plane"
    }
   ]
+ },
+ {
+  "id": "toilet1__bathroom",
+  "glb": "semantic_meshes/phone/toilet1__bathroom/scene.glb",
+  "image": "semantic_meshes/phone/toilet1__bathroom/image.jpg",
+  "width": 640,
+  "height": 480,
+  "K": [
+   [
+    480.611621,
+    0.0,
+    320.0
+   ],
+   [
+    0.0,
+    480.611621,
+    240.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.9996668588493932,
+    -0.025810294810158174,
+    0.0,
+    0.0
+   ],
+   [
+    -0.021818009067860997,
+    -0.845040351210251,
+    -0.53425722204456,
+    0.0
+   ],
+   [
+    0.01378933640542623,
+    0.5340792389788881,
+    -0.8453219627415519,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "categories": [
+   {
+    "name": "chair",
+    "colour": "#c3e29b",
+    "kind": "object"
+   },
+   {
+    "name": "trash bin",
+    "colour": "#f7c29a",
+    "kind": "object"
+   },
+   {
+    "name": "cabinet",
+    "colour": "#f4d98a",
+    "kind": "object"
+   },
+   {
+    "name": "wall",
+    "colour": "#cbd8ee",
+    "kind": "plane"
+   },
+   {
+    "name": "floor",
+    "colour": "#e8d3b6",
+    "kind": "plane"
+   }
+  ]
  }
 ]

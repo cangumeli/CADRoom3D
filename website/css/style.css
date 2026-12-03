@@ -385,7 +385,7 @@ a.cite:hover { color: var(--accent); text-decoration: underline; text-underline-
 .thumbs::-webkit-scrollbar { display: none; }
 .thumb {
   position: relative; aspect-ratio: 4 / 3;
-  flex: 1 1 0; min-width: 48px;
+  flex: 1 1 0; min-width: 44px;
   padding: 0; border: 0; border-radius: 10px; overflow: hidden; cursor: pointer;
   background: var(--rule);
   outline: 3px solid transparent; outline-offset: 2px;

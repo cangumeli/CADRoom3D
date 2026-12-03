@@ -21,6 +21,7 @@ SCENES = [
     "phone/lab3__office_bankchairs",
     "phone/office3__office",
     "phone/bedroom2__bedroom_hotel",
+    "phone/toilet1__bathroom",
 ]
 
 
