@@ -179,8 +179,8 @@ h1 .sub {
 .link-btn.is-soon {
   background: transparent; color: var(--muted);
   box-shadow: inset 0 0 0 1.5px var(--rule);
-  cursor: default; pointer-events: none;
 }
+.link-btn.is-soon:hover { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .link-btn .soon {
   font-weight: 400; font-size: .8em; opacity: .85;
 }
