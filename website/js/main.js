@@ -67,4 +67,22 @@
   window.addEventListener('scroll', highlightCurrent, { passive: true });
   window.addEventListener('resize', highlightCurrent);
   highlightCurrent();
+
+  // Sticky header: slide away while scrolling down, come back on any scroll up.
+  var header = document.querySelector('header');
+  var lastY = Math.max(window.scrollY, 0);
+  var pending = false;
+  function updateHeader() {
+    pending = false;
+    var y = Math.max(window.scrollY, 0);
+    header.classList.toggle('is-scrolled', y > 0);
+    if (Math.abs(y - lastY) < 8) return;
+    var hide = y > lastY && y > header.offsetHeight && !toc.classList.contains('open');
+    header.classList.toggle('is-hidden', hide);
+    lastY = y;
+  }
+  window.addEventListener('scroll', function () {
+    if (!pending) { pending = true; requestAnimationFrame(updateHeader); }
+  }, { passive: true });
+  updateHeader();
 })();
