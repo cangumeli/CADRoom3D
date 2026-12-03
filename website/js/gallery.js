@@ -218,16 +218,10 @@ function buildGallery(scenes, sec) {
       </button>
       <p class="viewer-hint">Drag to rotate · scroll to zoom · right-drag to pan</p>
     </div>
-    <div class="inputs">
-      <button class="inputs-arrow" type="button" data-step="-1" aria-label="Previous scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <div class="inputs-track" aria-label="Input images"></div>
-      <button class="inputs-arrow" type="button" data-step="1" aria-label="Next scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-    </div>
     <div class="thumbs" role="tablist" aria-label="Result scenes"></div>`;
 
   const viewerEl = sec.querySelector('.viewer');
   const thumbs = sec.querySelector('.thumbs');
-  const track = sec.querySelector('.inputs-track');
   let viewer = null;
   let current = 0;
 
@@ -243,47 +237,16 @@ function buildGallery(scenes, sec) {
     return b;
   });
 
-  track.innerHTML = scenes.map((s, i) =>
-    `<img src="${s.image}" alt="Input image of scene ${i + 1}" loading="lazy">`).join('');
-
-  let target = null, targetTimer;
-  function select(i, fromTrack = false) {
-    if (i === current && fromTrack) return;
+  function select(i) {
     current = i;
     buttons.forEach((b, j) => b.setAttribute('aria-selected', String(i === j)));
-    if (!fromTrack) {
-      target = i;
-      clearTimeout(targetTimer);
-      targetTimer = setTimeout(() => { target = null; }, 1000);
-      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
-    }
     viewer?.show(scenes[i]);
+    // On narrow screens the strip scrolls; bring the magnified thumbnail into view once it has grown.
+    setTimeout(() => {
+      const b = buttons[i];
+      thumbs.scrollTo({ left: b.offsetLeft - (thumbs.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+    }, 320);
   }
-  const step = (d) => select((current + d + scenes.length) % scenes.length);
-  sec.querySelectorAll('.inputs-arrow').forEach(a =>
-    a.addEventListener('click', () => step(Number(a.dataset.step))));
-
-  // The input strip scrolls by swipe, trackpad or mouse wheel; the scene follows once it settles.
-  let settle;
-  track.addEventListener('scroll', () => {
-    clearTimeout(settle);
-    settle = setTimeout(() => {
-      const i = Math.round(track.scrollLeft / track.clientWidth);
-      if (target !== null) { if (i === target) target = null; return; }
-      select(i, true);
-    }, 120);
-  }, { passive: true });
-  let wheelLock = false;
-  track.addEventListener('wheel', (e) => {
-    if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
-    const d = Math.sign(e.deltaY);
-    if (current + d < 0 || current + d >= scenes.length) return;
-    e.preventDefault();
-    if (wheelLock) return;
-    wheelLock = true;
-    setTimeout(() => { wheelLock = false; }, 450);
-    step(d);
-  }, { passive: false });
   buttons.forEach((b, j) => b.setAttribute('aria-selected', String(j === 0)));
 
   // Create the WebGL context lazily, once the gallery is near the viewport.
