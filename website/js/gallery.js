@@ -132,7 +132,7 @@ class Viewer {
     try {
       gltf = await loader.loadAsync(sceneInfo.glb, (e) => {
         if (token === this.token && e.total) {
-          this.status.textContent = `Loading… ${Math.round(100 * e.loaded / e.total)}%`;
+          this.status.textContent = `Loading… ${Math.min(100, Math.round(100 * e.loaded / e.total))}%`;
         }
       });
     } catch (err) {
