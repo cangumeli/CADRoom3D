@@ -1,0 +1,106 @@
+{
+ "source_scene": "/mnt/projects/phd/cangumeli/outputs/data_analysis/figures/comparison_figure_staged/scenes/scene0025_01__000500/scene.json",
+ "frame": "scene0025_01__000500",
+ "width": 480,
+ "height": 360,
+ "K": [
+  [
+   434.98,
+   0.0,
+   239.36
+  ],
+  [
+   0.0,
+   434.05,
+   182.2
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "cam_to_world_opencv": [
+  [
+   0.9987926597344823,
+   -0.04912456473617312,
+   0.0,
+   0.0
+  ],
+  [
+   -0.047682985116664495,
+   -0.9694826973944434,
+   -0.24047792493939651,
+   0.0
+  ],
+  [
+   0.011813373391305964,
+   0.24018758625764905,
+   -0.9706546077863341,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "world": "gravity-aligned, +Y up, input camera at the origin, its horizontal forward = -Z, metres",
+ "post_processing": {
+  "source": "diffcad",
+  "plane_source": "pred",
+  "min_score": 0.5,
+  "classes": [
+   "wall",
+   "floor"
+  ],
+  "fill": true,
+  "wall_height_source": null,
+  "wall_height": null,
+  "frustum_fit": false,
+  "depth_far": null,
+  "seal_floor": false,
+  "plane_overlap": 0.05,
+  "penetration_resolve": null
+ },
+ "legend": {
+  "objects": {
+   "chair": "#c3e29b",
+   "sofa": "#b9d6ee",
+   "table": "#f4c3cd",
+   "cabinet": "#f4d98a",
+   "bookshelf": "#efe5a8",
+   "bed": "#cdbcec",
+   "bathtub": "#a6dfd6",
+   "display": "#cfd2dc",
+   "trash bin": "#f7c29a",
+   "file cabinet": "#f0cf78",
+   "washer": "#d9d9d9"
+  },
+  "other": "#dedede",
+  "structure": {
+   "wall": "#cbd8ee",
+   "floor": "#e8d3b6",
+   "ceiling": "#e3d7f0"
+  }
+ },
+ "items": [
+  {
+   "file": "objects/diffcad0_bookshelf.ply",
+   "kind": "object",
+   "id": "diffcad0",
+   "category": "bookshelf",
+   "cad": "02871439/b3d9b068be7786d52eedfae7df5d8c3c",
+   "colour": "#efe5a8"
+  },
+  {
+   "file": "objects/diffcad1_sofa.ply",
+   "kind": "object",
+   "id": "diffcad1",
+   "category": "sofa",
+   "cad": "04256520/adc4a9767d1c7bae8522c33a9d3f5757",
+   "colour": "#b9d6ee"
+  }
+ ]
+}

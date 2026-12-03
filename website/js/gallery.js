@@ -62,8 +62,9 @@ function makeFrustum(scene, depth) {
   return group;
 }
 
+// One 3D view. Views given the same `shared` camera and orbit target move together.
 class Viewer {
-  constructor(el) {
+  constructor(el, shared = null) {
     this.el = el;
     this.canvasWrap = el.querySelector('.viewer-canvas');
     this.status = el.querySelector('.viewer-status');
@@ -83,8 +84,9 @@ class Viewer {
     fill.position.set(-3, 2, -4);
     this.scene.add(fill);
 
-    this.camera = new THREE.PerspectiveCamera(50, 1, 0.01, 200);
+    this.camera = shared?.camera ?? new THREE.PerspectiveCamera(50, 1, 0.01, 200);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    if (shared) this.controls.target = shared.target;
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
 
@@ -122,11 +124,13 @@ class Viewer {
     this.controls.update();
   }
 
-  async show(sceneInfo) {
+  // Loads a scene and returns its bounds, or null if it failed or was superseded.
+  // With frame: false the caller places the camera (see frame()).
+  async show(sceneInfo, { frame = true } = {}) {
     const token = ++this.token;
     this.status.textContent = 'Loading…';
     this.status.hidden = false;
-    this.renderLegend(sceneInfo.categories);
+    if (this.legend) this.renderLegend(sceneInfo.categories);
 
     let gltf;
     try {
@@ -137,9 +141,9 @@ class Viewer {
       });
     } catch (err) {
       if (token === this.token) this.status.textContent = 'Could not load this scene.';
-      return;
+      return null;
     }
-    if (token !== this.token) return;
+    if (token !== this.token) return null;
 
     if (this.content) {
       this.scene.remove(this.content);
@@ -165,7 +169,17 @@ class Viewer {
     const size = box.getSize(new THREE.Vector3()).length() || 1;
     root.add(makeFrustum(sceneInfo, THREE.MathUtils.clamp(size * 0.11, 0.25, 0.9)));
     box.expandByPoint(new THREE.Vector3(0, 0, 0));
+    if (frame) this.frame(box, size);
 
+    this.content = root;
+    this.scene.add(root);
+    this.resize();
+    this.status.hidden = true;
+    return { box, size };
+  }
+
+  // zoom > 1 moves the start view closer (object-only scenes need less room around them).
+  frame(box, size, zoom = 1) {
     // Start behind, above and to the side of the input camera; on portrait
     // viewers pull back until the room's width fits the horizontal FOV.
     const centre = box.getCenter(new THREE.Vector3());
@@ -174,6 +188,7 @@ class Viewer {
     const need = (size / 2) * 0.95 / Math.sin(hfov / 2);
     const dir = pos.clone().sub(centre);
     if (dir.length() < need) pos.copy(centre).addScaledVector(dir.normalize(), need);
+    pos.lerp(centre, 1 - 1 / zoom);
     this.home = { pos, target: centre };
     this.camera.near = size / 500;
     this.camera.far = size * 20;
@@ -181,11 +196,6 @@ class Viewer {
     this.controls.minDistance = size * 0.05;
     this.controls.maxDistance = size * 3;
     this.resetView();
-
-    this.content = root;
-    this.scene.add(root);
-    this.resize();
-    this.status.hidden = true;
   }
 
   renderLegend(cats) {
@@ -207,69 +217,161 @@ class Viewer {
   }
 }
 
-function buildGallery(scenes, sec) {
-  sec.innerHTML = `
-    <div class="viewer">
-      <div class="viewer-canvas"></div>
-      <div class="viewer-status" hidden></div>
-      <ul class="viewer-legend"></ul>
-      <button class="viewer-reset" type="button" aria-label="Reset view" title="Reset view">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-      </button>
-      <p class="viewer-hint">Drag to rotate · scroll to zoom · right-drag to pan</p>
-    </div>
-    <div class="thumbs" role="tablist" aria-label="Result scenes"></div>`;
-
-  const viewerEl = sec.querySelector('.viewer');
-  const thumbs = sec.querySelector('.thumbs');
-  let viewer = null;
-  let current = 0;
-
+// A strip of input-image thumbnails; the selected one is magnified.
+function buildThumbs(strip, scenes, onSelect) {
   const buttons = scenes.map((s, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'thumb';
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-label', `Scene ${i + 1}`);
+    b.setAttribute('aria-selected', String(i === 0));
     b.innerHTML = `<img src="${s.image}" alt="" loading="lazy">`;
     b.addEventListener('click', () => select(i));
-    thumbs.appendChild(b);
+    strip.appendChild(b);
     return b;
   });
-
   function select(i) {
-    current = i;
     buttons.forEach((b, j) => b.setAttribute('aria-selected', String(i === j)));
-    viewer?.show(scenes[i]);
+    onSelect(i);
     // On narrow screens the strip scrolls; bring the magnified thumbnail into view once it has grown.
     setTimeout(() => {
       const b = buttons[i];
-      thumbs.scrollTo({ left: b.offsetLeft - (thumbs.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+      strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
     }, 320);
   }
-  buttons.forEach((b, j) => b.setAttribute('aria-selected', String(j === 0)));
-
-  // Create the WebGL context lazily, once the gallery is near the viewport.
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && !viewer) {
-      viewer = new Viewer(viewerEl);
-      new MutationObserver(() => viewer.refreshTheme())
-        .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-      sec.querySelector('.viewer-reset').addEventListener('click', () => viewer.resetView());
-      viewer.show(scenes[current]);
-    }
-    if (viewer) viewer.visible = entry.isIntersecting;
-  }, { rootMargin: '300px 0px' }).observe(viewerEl);
 }
 
-const MANIFEST = new URL('../gallery.json', import.meta.url);
-const resolve = (path) => new URL(path, MANIFEST).href;
+// Create WebGL contexts lazily, once `el` is near the viewport, and pause them off-screen.
+function whenNear(el, create) {
+  let views = null;
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !views) {
+      views = create();
+      new MutationObserver(() => views.forEach(v => v.refreshTheme()))
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+    views?.forEach(v => { v.visible = entry.isIntersecting; });
+  }, { rootMargin: '300px 0px' }).observe(el);
+}
 
-const host = document.getElementById('gallery');
-if (/^https?:$/.test(location.protocol)) {
-  fetch(MANIFEST)
+const RESET_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+
+function buildGallery(scenes, sec) {
+  sec.innerHTML = `
+    <div class="viewer">
+      <div class="viewer-canvas"></div>
+      <div class="viewer-status" hidden></div>
+      <ul class="viewer-legend"></ul>
+      <button class="viewer-reset" type="button" aria-label="Reset view" title="Reset view">${RESET_ICON}</button>
+      <p class="viewer-hint">Drag to rotate · scroll to zoom · right-drag to pan</p>
+    </div>
+    <div class="thumbs" role="tablist" aria-label="Result scenes"></div>`;
+
+  const viewerEl = sec.querySelector('.viewer');
+  let viewer = null;
+  let current = 0;
+
+  buildThumbs(sec.querySelector('.thumbs'), scenes, (i) => {
+    current = i;
+    viewer?.show(scenes[i]);
+  });
+
+  whenNear(viewerEl, () => {
+    viewer = new Viewer(viewerEl);
+    sec.querySelector('.viewer-reset').addEventListener('click', () => viewer.resetView());
+    viewer.show(scenes[current]);
+    return [viewer];
+  });
+}
+
+// Side-by-side methods on one frame, sharing one camera so they rotate together.
+// zoom > 1 starts closer, for scenes with objects only and no walls around them.
+function buildComparison(frames, sec, { zoom = 1 } = {}) {
+  const methods = frames[0].methods;
+  sec.innerHTML = `
+    <div class="compare-grid">
+      ${methods.map(m => `
+        <figure class="compare-panel${m.key === 'ours' ? ' is-ours' : ''}">
+          <figcaption>${m.name}${m.cite ? ` <a class="cite" href="${m.cite.url}" target="_blank" rel="noopener">(${m.cite.text})</a>` : ''}</figcaption>
+          <div class="viewer">
+            <div class="viewer-canvas"></div>
+            <div class="viewer-status" hidden></div>
+          </div>
+        </figure>`).join('')}
+    </div>
+    <div class="compare-bar">
+      <ul class="compare-legend"></ul>
+      <p class="compare-hint">Drag any view to rotate all three · scroll to zoom · right-drag to pan</p>
+      <button class="viewer-reset" type="button" aria-label="Reset view" title="Reset view">${RESET_ICON}</button>
+    </div>
+    <div class="thumbs" role="tablist" aria-label="Comparison scenes"></div>`;
+
+  const panels = [...sec.querySelectorAll('.compare-panel .viewer')];
+  const legend = sec.querySelector('.compare-legend');
+  let views = null;
+  let current = 0;
+  let token = 0;
+
+  function renderLegend(frame) {
+    const seen = new Map();
+    frame.methods.forEach(m => m.categories.forEach(c => seen.set(c.name, c.colour)));
+    legend.replaceChildren(...[...seen].map(([name, colour]) => {
+      const li = document.createElement('li');
+      const sw = document.createElement('span');
+      sw.className = 'swatch';
+      sw.style.background = colour;
+      li.append(sw, name);
+      return li;
+    }));
+  }
+
+  async function show(i) {
+    const t = ++token;
+    const frame = frames[i];
+    renderLegend(frame);
+    const loaded = await Promise.all(views.map((v, k) =>
+      v.show({ ...frame, glb: frame.methods[k].glb, categories: [] }, { frame: false })));
+    if (t !== token || loaded.some(r => !r)) return;
+    // Frame all three on their combined bounds so the shared camera fits each.
+    const box = loaded.reduce((b, r) => b.union(r.box), new THREE.Box3());
+    const size = Math.max(...loaded.map(r => r.size));
+    views.forEach(v => v.frame(box, size, zoom));
+  }
+
+  buildThumbs(sec.querySelector('.thumbs'), frames, (i) => {
+    current = i;
+    if (views) show(i);
+  });
+
+  whenNear(sec.querySelector('.compare-grid'), () => {
+    const shared = { camera: new THREE.PerspectiveCamera(50, 1, 0.01, 200), target: new THREE.Vector3() };
+    views = panels.map(el => new Viewer(el, shared));
+    sec.querySelector('.viewer-reset').addEventListener('click', () => views.forEach(v => v.resetView()));
+    show(current);
+    return views;
+  });
+}
+
+const BASE = new URL('../', import.meta.url);
+
+function loadManifest(name, host, build) {
+  const manifest = new URL(name, BASE);
+  const resolve = (path) => new URL(path, manifest).href;
+  fetch(manifest)
     .then(r => r.json())
-    .then(scenes => scenes.map(s => ({ ...s, glb: resolve(s.glb), image: resolve(s.image) })))
-    .then(scenes => buildGallery(scenes, host))
-    .catch(() => { host.textContent = 'Could not load the results gallery.'; });
+    .then(items => items.map(s => ({
+      ...s,
+      image: resolve(s.image),
+      ...(s.glb && { glb: resolve(s.glb) }),
+      ...(s.methods && { methods: s.methods.map(m => ({ ...m, glb: resolve(m.glb) })) }),
+    })))
+    .then(items => build(items, host))
+    .catch(() => { host.textContent = 'Could not load the 3D results.'; });
+}
+
+if (/^https?:$/.test(location.protocol)) {
+  loadManifest('gallery.json', document.getElementById('gallery'), buildGallery);
+  loadManifest('compare.json', document.getElementById('compare'), (f, h) => buildComparison(f, h, { zoom: 1.3 }));
+  loadManifest('planes.json', document.getElementById('planes'), (f, h) => buildComparison(f, h, { zoom: 1.6 }));
 }

@@ -1,0 +1,106 @@
+{
+ "source_scene": "/mnt/projects/phd/cangumeli/outputs/data_analysis/figures/comparison_figure_staged/scenes/scene0693_00__000600/scene.json",
+ "frame": "scene0693_00__000600",
+ "width": 480,
+ "height": 360,
+ "K": [
+  [
+   435.19,
+   0.0,
+   239.9
+  ],
+  [
+   0.0,
+   435.19,
+   179.91
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "cam_to_world_opencv": [
+  [
+   0.9997657922532058,
+   0.021641641349946734,
+   0.0,
+   0.0
+  ],
+  [
+   0.018635997014625334,
+   -0.8609158620864554,
+   -0.5084059185564288,
+   0.0
+  ],
+  [
+   -0.011002738549588461,
+   0.5082868459517869,
+   -0.861117542485806,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "world": "gravity-aligned, +Y up, input camera at the origin, its horizontal forward = -Z, metres",
+ "post_processing": {
+  "source": "sufleca",
+  "plane_source": "pred",
+  "min_score": 0.5,
+  "classes": [
+   "wall",
+   "floor"
+  ],
+  "fill": true,
+  "wall_height_source": null,
+  "wall_height": null,
+  "frustum_fit": false,
+  "depth_far": null,
+  "seal_floor": false,
+  "plane_overlap": 0.05,
+  "penetration_resolve": null
+ },
+ "legend": {
+  "objects": {
+   "chair": "#c3e29b",
+   "sofa": "#b9d6ee",
+   "table": "#f4c3cd",
+   "cabinet": "#f4d98a",
+   "bookshelf": "#efe5a8",
+   "bed": "#cdbcec",
+   "bathtub": "#a6dfd6",
+   "display": "#cfd2dc",
+   "trash bin": "#f7c29a",
+   "file cabinet": "#f0cf78",
+   "washer": "#d9d9d9"
+  },
+  "other": "#dedede",
+  "structure": {
+   "wall": "#cbd8ee",
+   "floor": "#e8d3b6",
+   "ceiling": "#e3d7f0"
+  }
+ },
+ "items": [
+  {
+   "file": "objects/sufleca0_chair.ply",
+   "kind": "object",
+   "id": "sufleca0",
+   "category": "chair",
+   "cad": "03001627/ae9e1ff1ae0b0a8f6ee473575a9f31bd",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/sufleca1_bathtub.ply",
+   "kind": "object",
+   "id": "sufleca1",
+   "category": "bathtub",
+   "cad": "02808440/ba86184fb4bd46a23321831d2245cf06",
+   "colour": "#a6dfd6"
+  }
+ ]
+}

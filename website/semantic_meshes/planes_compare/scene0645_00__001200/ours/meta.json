@@ -1,0 +1,210 @@
+{
+ "source_scene": "/mnt/projects/phd/cangumeli/outputs/data_analysis/figures/semantic_meshes_v2_planes/scene0645_00__001200/scene.json",
+ "frame": "scene0645_00__001200",
+ "width": 480,
+ "height": 360,
+ "K": [
+  [
+   434.98,
+   0.0,
+   239.36
+  ],
+  [
+   0.0,
+   434.05,
+   182.2
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "cam_to_world_opencv": [
+  [
+   0.9997900498719556,
+   -0.02049039231036207,
+   8.673617379884035e-19,
+   0.0
+  ],
+  [
+   -0.019431006393171343,
+   -0.9480993119427389,
+   -0.31738010442410175,
+   0.0
+  ],
+  [
+   0.0065032428511535255,
+   0.31731347043053915,
+   -0.9482984073147789,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "world": "gravity-aligned, +Y up, input camera at the origin, its horizontal forward = -Z, metres",
+ "post_processing": {
+  "source": "gt",
+  "plane_source": "ours",
+  "min_score": 0.5,
+  "classes": [
+   "wall",
+   "floor"
+  ],
+  "fill": true,
+  "wall_height_source": "gt",
+  "wall_height": 1.6636909392972035,
+  "frustum_fit": false,
+  "depth_far": null,
+  "seal_floor": false,
+  "plane_overlap": 0.0,
+  "penetration_resolve": {
+   "mode": "planes",
+   "tol": 0.005,
+   "max_plane_shift": 0.5,
+   "min_score": 0.5,
+   "classes": [
+    "wall",
+    "floor"
+   ],
+   "object_source": "gt",
+   "sources": {
+    "fit": {
+     "planes": 4,
+     "objects": 4,
+     "offsets_cm": [
+      8.6,
+      20.2,
+      42.6,
+      4.7
+     ]
+    },
+    "gt": {
+     "planes": 3,
+     "objects": 4,
+     "offsets_cm": [
+      49.9,
+      0.0,
+      0.0
+     ]
+    },
+    "ours": {
+     "planes": 4,
+     "objects": 4,
+     "offsets_cm": [
+      18.6,
+      2.4,
+      9.8,
+      4.2
+     ]
+    },
+    "planercnn": {
+     "planes": 3,
+     "objects": 4,
+     "offsets_cm": [
+      3.3,
+      8.5,
+      19.7
+     ]
+    },
+    "planerectr": {
+     "planes": 4,
+     "objects": 4,
+     "offsets_cm": [
+      4.7,
+      19.5,
+      8.6,
+      42.7
+     ]
+    }
+   }
+  }
+ },
+ "legend": {
+  "objects": {
+   "chair": "#c3e29b",
+   "sofa": "#b9d6ee",
+   "table": "#f4c3cd",
+   "cabinet": "#f4d98a",
+   "bookshelf": "#efe5a8",
+   "bed": "#cdbcec",
+   "bathtub": "#a6dfd6",
+   "display": "#cfd2dc",
+   "trash bin": "#f7c29a",
+   "file cabinet": "#f0cf78",
+   "washer": "#d9d9d9"
+  },
+  "other": "#dedede",
+  "structure": {
+   "wall": "#cbd8ee",
+   "floor": "#e8d3b6",
+   "ceiling": "#e3d7f0"
+  }
+ },
+ "items": [
+  {
+   "file": "objects/gt1_sofa.ply",
+   "kind": "object",
+   "id": "gt1",
+   "category": "sofa",
+   "cad": "04256520/a2bd385c411aa690c795085b4d203932",
+   "colour": "#b9d6ee"
+  },
+  {
+   "file": "objects/gt2_table.ply",
+   "kind": "object",
+   "id": "gt2",
+   "category": "table",
+   "cad": "04379243/734c761c6fd2b260b4c161851ed2b4e4",
+   "colour": "#f4c3cd"
+  },
+  {
+   "file": "objects/gt3_chair.ply",
+   "kind": "object",
+   "id": "gt3",
+   "category": "chair",
+   "cad": "03001627/8f54c32d7097b753542dfd131ca455a",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/gt4_table.ply",
+   "kind": "object",
+   "id": "gt4",
+   "category": "table",
+   "cad": "04379243/7a22c6cba42b73cbb5a356b3f810d217",
+   "colour": "#f4c3cd"
+  },
+  {
+   "file": "planes/00_wall.ply",
+   "kind": "plane",
+   "cls": "wall",
+   "score": 0.9911,
+   "colour": "#cbd8ee"
+  },
+  {
+   "file": "planes/01_floor.ply",
+   "kind": "plane",
+   "cls": "floor",
+   "score": 0.9133,
+   "colour": "#e8d3b6"
+  },
+  {
+   "file": "planes/02_wall.ply",
+   "kind": "plane",
+   "cls": "wall",
+   "score": 0.9978,
+   "colour": "#cbd8ee"
+  },
+  {
+   "file": "planes/03_wall.ply",
+   "kind": "plane",
+   "cls": "wall",
+   "score": 0.9684,
+   "colour": "#cbd8ee"
+  }
+ ]
+}

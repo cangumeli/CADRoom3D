@@ -1,0 +1,114 @@
+{
+ "source_scene": "/mnt/projects/phd/cangumeli/outputs/data_analysis/figures/comparison_figure_staged/scenes/scene0474_01__000900/scene.json",
+ "frame": "scene0474_01__000900",
+ "width": 480,
+ "height": 360,
+ "K": [
+  [
+   432.69,
+   0.0,
+   242.08
+  ],
+  [
+   0.0,
+   433.19,
+   179.11
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "cam_to_world_opencv": [
+  [
+   0.9981041264107187,
+   -0.06154797187475982,
+   3.469446951953614e-18,
+   0.0
+  ],
+  [
+   -0.05812101109326784,
+   -0.9425301798960399,
+   -0.32902706279975635,
+   0.0
+  ],
+  [
+   0.02025094840723424,
+   0.32840326908123546,
+   -0.9443204921769754,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "world": "gravity-aligned, +Y up, input camera at the origin, its horizontal forward = -Z, metres",
+ "post_processing": {
+  "source": "sufleca",
+  "plane_source": "pred",
+  "min_score": 0.5,
+  "classes": [
+   "wall",
+   "floor"
+  ],
+  "fill": true,
+  "wall_height_source": null,
+  "wall_height": null,
+  "frustum_fit": false,
+  "depth_far": null,
+  "seal_floor": false,
+  "plane_overlap": 0.05,
+  "penetration_resolve": null
+ },
+ "legend": {
+  "objects": {
+   "chair": "#c3e29b",
+   "sofa": "#b9d6ee",
+   "table": "#f4c3cd",
+   "cabinet": "#f4d98a",
+   "bookshelf": "#efe5a8",
+   "bed": "#cdbcec",
+   "bathtub": "#a6dfd6",
+   "display": "#cfd2dc",
+   "trash bin": "#f7c29a",
+   "file cabinet": "#f0cf78",
+   "washer": "#d9d9d9"
+  },
+  "other": "#dedede",
+  "structure": {
+   "wall": "#cbd8ee",
+   "floor": "#e8d3b6",
+   "ceiling": "#e3d7f0"
+  }
+ },
+ "items": [
+  {
+   "file": "objects/sufleca0_chair.ply",
+   "kind": "object",
+   "id": "sufleca0",
+   "category": "chair",
+   "cad": "03001627/7297ec6faebb50aa1f285be552b78f9a",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/sufleca1_table.ply",
+   "kind": "object",
+   "id": "sufleca1",
+   "category": "table",
+   "cad": "04379243/a568d1602f94c814f8a51dbffe0021e4",
+   "colour": "#f4c3cd"
+  },
+  {
+   "file": "objects/sufleca2_sofa.ply",
+   "kind": "object",
+   "id": "sufleca2",
+   "category": "sofa",
+   "cad": "04256520/4146cfb4fce9055bf51f77a6d7299806",
+   "colour": "#b9d6ee"
+  }
+ ]
+}

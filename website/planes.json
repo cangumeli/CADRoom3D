@@ -1,0 +1,422 @@
+[
+ {
+  "id": "scene0488_00__000500",
+  "image": "semantic_meshes/planes_compare/scene0488_00__000500/image.jpg",
+  "width": 480,
+  "height": 360,
+  "K": [
+   [
+    433.53,
+    0.0,
+    240.4
+   ],
+   [
+    0.0,
+    433.54,
+    180.28
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.9985914501275909,
+    -0.05305766421616386,
+    0.0,
+    0.0
+   ],
+   [
+    -0.05219700338617631,
+    -0.9823930637307873,
+    -0.1793860116373091,
+    0.0
+   ],
+   [
+    0.00951780277052921,
+    0.1791333374935054,
+    -0.9837787651849674,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "methods": [
+   {
+    "key": "ours",
+    "name": "CADRoom3D (Ours)",
+    "glb": "semantic_meshes/planes_compare/scene0488_00__000500/ours/scene.glb",
+    "categories": [
+     {
+      "name": "cabinet",
+      "colour": "#f4d98a",
+      "kind": "object"
+     },
+     {
+      "name": "wall",
+      "colour": "#cbd8ee",
+      "kind": "plane"
+     },
+     {
+      "name": "floor",
+      "colour": "#e8d3b6",
+      "kind": "plane"
+     }
+    ]
+   },
+   {
+    "key": "planercnn",
+    "name": "PlaneRCNN",
+    "glb": "semantic_meshes/planes_compare/scene0488_00__000500/planercnn/scene.glb",
+    "cite": {
+     "text": "Liu et al., 2019",
+     "url": "https://arxiv.org/abs/1812.04072"
+    },
+    "categories": [
+     {
+      "name": "cabinet",
+      "colour": "#f4d98a",
+      "kind": "object"
+     },
+     {
+      "name": "floor",
+      "colour": "#e8d3b6",
+      "kind": "plane"
+     },
+     {
+      "name": "wall",
+      "colour": "#cbd8ee",
+      "kind": "plane"
+     }
+    ]
+   },
+   {
+    "key": "planerectr",
+    "name": "PlaneRecTR++",
+    "glb": "semantic_meshes/planes_compare/scene0488_00__000500/planerectr/scene.glb",
+    "cite": {
+     "text": "Shi et al., 2025",
+     "url": "https://arxiv.org/abs/2307.13756"
+    },
+    "categories": [
+     {
+      "name": "cabinet",
+      "colour": "#f4d98a",
+      "kind": "object"
+     },
+     {
+      "name": "floor",
+      "colour": "#e8d3b6",
+      "kind": "plane"
+     },
+     {
+      "name": "wall",
+      "colour": "#cbd8ee",
+      "kind": "plane"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "scene0645_00__001200",
+  "image": "semantic_meshes/planes_compare/scene0645_00__001200/image.jpg",
+  "width": 480,
+  "height": 360,
+  "K": [
+   [
+    434.98,
+    0.0,
+    239.36
+   ],
+   [
+    0.0,
+    434.05,
+    182.2
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.9997900498719556,
+    -0.02049039231036207,
+    8.673617379884035e-19,
+    0.0
+   ],
+   [
+    -0.019431006393171343,
+    -0.9480993119427389,
+    -0.31738010442410175,
+    0.0
+   ],
+   [
+    0.0065032428511535255,
+    0.31731347043053915,
+    -0.9482984073147789,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "methods": [
+   {
+    "key": "ours",
+    "name": "CADRoom3D (Ours)",
+    "glb": "semantic_meshes/planes_compare/scene0645_00__001200/ours/scene.glb",
+    "categories": [
+     {
+      "name": "sofa",
+      "colour": "#b9d6ee",
+      "kind": "object"
+     },
+     {
+      "name": "table",
+      "colour": "#f4c3cd",
+      "kind": "object"
+     },
+     {
+      "name": "chair",
+      "colour": "#c3e29b",
+      "kind": "object"
+     },
+     {
+      "name": "wall",
+      "colour": "#cbd8ee",
+      "kind": "plane"
+     },
+     {
+      "name": "floor",
+      "colour": "#e8d3b6",
+      "kind": "plane"
+     }
+    ]
+   },
+   {
+    "key": "planercnn",
+    "name": "PlaneRCNN",
+    "glb": "semantic_meshes/planes_compare/scene0645_00__001200/planercnn/scene.glb",
+    "cite": {
+     "text": "Liu et al., 2019",
+     "url": "https://arxiv.org/abs/1812.04072"
+    },
+    "categories": [
+     {
+      "name": "sofa",
+      "colour": "#b9d6ee",
+      "kind": "object"
+     },
+     {
+      "name": "table",
+      "colour": "#f4c3cd",
+      "kind": "object"
+     },
+     {
+      "name": "chair",
+      "colour": "#c3e29b",
+      "kind": "object"
+     },
+     {
+      "name": "floor",
+      "colour": "#e8d3b6",
+      "kind": "plane"
+     },
+     {
+      "name": "wall",
+      "colour": "#cbd8ee",
+      "kind": "plane"
+     }
+    ]
+   },
+   {
+    "key": "planerectr",
+    "name": "PlaneRecTR++",
+    "glb": "semantic_meshes/planes_compare/scene0645_00__001200/planerectr/scene.glb",
+    "cite": {
+     "text": "Shi et al., 2025",
+     "url": "https://arxiv.org/abs/2307.13756"
+    },
+    "categories": [
+     {
+      "name": "sofa",
+      "colour": "#b9d6ee",
+      "kind": "object"
+     },
+     {
+      "name": "table",
+      "colour": "#f4c3cd",
+      "kind": "object"
+     },
+     {
+      "name": "chair",
+      "colour": "#c3e29b",
+      "kind": "object"
+     },
+     {
+      "name": "floor",
+      "colour": "#e8d3b6",
+      "kind": "plane"
+     },
+     {
+      "name": "wall",
+      "colour": "#cbd8ee",
+      "kind": "plane"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "scene0086_01__000100",
+  "image": "semantic_meshes/planes_compare/scene0086_01__000100/image.jpg",
+  "width": 480,
+  "height": 360,
+  "K": [
+   [
+    432.69,
+    0.0,
+    242.08
+   ],
+   [
+    0.0,
+    433.19,
+    179.11
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.9992248134779778,
+    -0.039367145310531794,
+    1.734723475976807e-18,
+    0.0
+   ],
+   [
+    -0.037475002566325744,
+    -0.951198065138997,
+    -0.306297020975527,
+    0.0
+   ],
+   [
+    0.012058039332926578,
+    0.30605958365313124,
+    -0.9519359930906687,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "methods": [
+   {
+    "key": "ours",
+    "name": "CADRoom3D (Ours)",
+    "glb": "semantic_meshes/planes_compare/scene0086_01__000100/ours/scene.glb",
+    "categories": [
+     {
+      "name": "trash bin",
+      "colour": "#f7c29a",
+      "kind": "object"
+     },
+     {
+      "name": "bathtub",
+      "colour": "#a6dfd6",
+      "kind": "object"
+     },
+     {
+      "name": "wall",
+      "colour": "#cbd8ee",
+      "kind": "plane"
+     },
+     {
+      "name": "floor",
+      "colour": "#e8d3b6",
+      "kind": "plane"
+     }
+    ]
+   },
+   {
+    "key": "planercnn",
+    "name": "PlaneRCNN",
+    "glb": "semantic_meshes/planes_compare/scene0086_01__000100/planercnn/scene.glb",
+    "cite": {
+     "text": "Liu et al., 2019",
+     "url": "https://arxiv.org/abs/1812.04072"
+    },
+    "categories": [
+     {
+      "name": "trash bin",
+      "colour": "#f7c29a",
+      "kind": "object"
+     },
+     {
+      "name": "bathtub",
+      "colour": "#a6dfd6",
+      "kind": "object"
+     },
+     {
+      "name": "floor",
+      "colour": "#e8d3b6",
+      "kind": "plane"
+     },
+     {
+      "name": "wall",
+      "colour": "#cbd8ee",
+      "kind": "plane"
+     }
+    ]
+   },
+   {
+    "key": "planerectr",
+    "name": "PlaneRecTR++",
+    "glb": "semantic_meshes/planes_compare/scene0086_01__000100/planerectr/scene.glb",
+    "cite": {
+     "text": "Shi et al., 2025",
+     "url": "https://arxiv.org/abs/2307.13756"
+    },
+    "categories": [
+     {
+      "name": "trash bin",
+      "colour": "#f7c29a",
+      "kind": "object"
+     },
+     {
+      "name": "bathtub",
+      "colour": "#a6dfd6",
+      "kind": "object"
+     },
+     {
+      "name": "floor",
+      "colour": "#e8d3b6",
+      "kind": "plane"
+     },
+     {
+      "name": "wall",
+      "colour": "#cbd8ee",
+      "kind": "plane"
+     }
+    ]
+   }
+  ]
+ }
+]

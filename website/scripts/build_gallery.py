@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Write gallery.json, the manifest read by the 3D results gallery.
+"""Write gallery.json, compare.json and planes.json, the manifests read by the 3D viewers.
 
 For each scene in SCENES (page order), reads semantic_meshes/<scene>/meta.json
 and keeps the camera (K, cam_to_world, image size) and the legend categories.
+compare.json and planes.json do the same for each method of the CAD and plane
+comparison frames; the methods of a frame share one world frame and one input image.
 
     python3 website/scripts/build_gallery.py
 """
@@ -23,18 +25,46 @@ SCENES = [
     "phone/bedroom2__bedroom_hotel",
     "phone/toilet1__bathroom",
 ]
+OURS = ("ours", "CADRoom3D (Ours)", None)
+# manifest: (folder under semantic_meshes, frames, methods as (folder, name, citation))
+COMPARISONS = {
+    "compare.json": ("scannet_compare", [
+        "scene0474_01__000900",
+        "scene0221_00__000600",
+        "scene0693_00__000600",
+        "scene0025_01__000500",
+    ], [
+        OURS,
+        ("sufleca", "SUFLECA", ("Ejaz et al., 2026", "https://arxiv.org/abs/2607.15058")),
+        ("diffcad", "DiffCAD", ("Gao et al., 2024", "https://arxiv.org/abs/2311.18610")),
+    ]),
+    "planes.json": ("planes_compare", [
+        "scene0488_00__000500",
+        "scene0645_00__001200",
+        "scene0086_01__000100",
+    ], [
+        OURS,
+        ("planercnn", "PlaneRCNN", ("Liu et al., 2019", "https://arxiv.org/abs/1812.04072")),
+        ("planerectr", "PlaneRecTR++", ("Shi et al., 2025", "https://arxiv.org/abs/2307.13756")),
+    ]),
+}
 
 
 
-def scene_entry(rel):
-    d = MESHES / rel
-    m = json.loads((d / "meta.json").read_text())
+def categories(m):
     cats, seen = [], set()
     for it in m["items"]:
         name = it.get("category") or it.get("cls")
         if name not in seen:
             seen.add(name)
             cats.append({"name": name, "colour": it["colour"], "kind": it["kind"]})
+    return cats
+
+
+def scene_entry(rel):
+    d = MESHES / rel
+    m = json.loads((d / "meta.json").read_text())
+    cats = categories(m)
     return {
         "id": d.name,
         "glb": f"semantic_meshes/{rel}/scene.glb",
@@ -45,7 +75,26 @@ def scene_entry(rel):
     }
 
 
+def compare_entry(folder, frame, methods):
+    rel = f"{folder}/{frame}"
+    metas = {k: json.loads((MESHES / rel / k / "meta.json").read_text()) for k, _, _ in methods}
+    m = metas["ours"]
+    return {
+        "id": frame,
+        "image": f"semantic_meshes/{rel}/image.jpg",
+        "width": m["width"], "height": m["height"],
+        "K": m["K"], "cam_to_world": m["cam_to_world_opencv"],
+        "methods": [{"key": k, "name": name, "glb": f"semantic_meshes/{rel}/{k}/scene.glb",
+                     **({"cite": {"text": cite[0], "url": cite[1]}} if cite else {}),
+                     "categories": categories(metas[k])} for k, name, cite in methods],
+    }
+
+
 if __name__ == "__main__":
     out = [scene_entry(rel) for rel in SCENES]
     (ROOT / "gallery.json").write_text(json.dumps(out, indent=1) + "\n")
     print(len(out), "scenes")
+    for name, (folder, frames, methods) in COMPARISONS.items():
+        out = [compare_entry(folder, frame, methods) for frame in frames]
+        (ROOT / name).write_text(json.dumps(out, indent=1) + "\n")
+        print(name, len(out), "frames")

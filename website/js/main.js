@@ -23,9 +23,11 @@
       video.replaceChildren(f);
     });
   } else {
-    document.getElementById('gallery').innerHTML =
-      '<p class="gallery-note">The interactive 3D results need the page to be served over http.<br>' +
+    var note = '<p class="gallery-note">The interactive 3D results need the page to be served over http.<br>' +
       'Run <code>python3 -m http.server</code> in this folder and open <code>http://localhost:8000</code>.</p>';
+    document.getElementById('gallery').innerHTML = note;
+    document.getElementById('compare').innerHTML = note;
+    document.getElementById('planes').innerHTML = note;
   }
 
   var toc = document.getElementById('toc');
