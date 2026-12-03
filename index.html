@@ -130,12 +130,8 @@
 
         <div class="subsection">
           <h3 id="method-normalized">Normalized Robust Regression</h3>
-          <p class="section-text">Each object's predicted depth points are centered at their centroid <i>c<sub>i</sub></i> and scaled by a robust radius <i>&gamma;<sub>i</sub></i> (their 98% distance quantile), and the heads regress translation and extents in this unit frame before mapping them back to metric space.</p>
-          <div class="eq" role="math" aria-label="p hat equals p minus c i over gamma i; t i equals gamma i times t hat i plus c i; s i equals gamma i times s hat i">
-            <i>p&#770;</i> = (<i>p</i> &minus; <i>c<sub>i</sub></i>) / <i>&gamma;<sub>i</sub></i>,&emsp;
-            <i>t<sub>i</sub></i> = <i>&gamma;<sub>i</sub></i>&#8201;<i>t&#770;<sub>i</sub></i> + <i>c<sub>i</sub></i>,&emsp;
-            <i>s<sub>i</sub></i> = <i>&gamma;<sub>i</sub></i>&#8201;<i>s&#770;<sub>i</sub></i>
-          </div>
+          <p class="section-text">Each object's predicted depth points are centered at their centroid and scaled by a robust radius (their 98% distance quantile), and the heads regress translation and extents in this unit frame before mapping them back to metric space.</p>
+          <p class="section-text">The plane set is regressed in the same scale-free way. Each bounded plane predicts its offset and extents relative to the median predicted depth, and its center is placed on the camera ray through a predicted pixel, so it lies on the plane by construction.</p>
         </div>
 
         <div class="subsection">
