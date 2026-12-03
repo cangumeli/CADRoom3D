@@ -24,7 +24,7 @@ Then open <http://localhost:8000>.
 | `website/gallery.json` | Scene manifest for the viewer (generated; paths relative to `website/`) |
 | `website/semantic_meshes/` | Per-scene GLB mesh, input image and metadata |
 | `website/assets/` | Figures and video cover |
-| `website/scripts/` | Generators for `gallery.json` and the figures (not deployed) |
+| `website/scripts/` | Generators for `gallery.json`, the figures and the icons (not deployed) |
 
 ## Regenerating content
 
@@ -32,6 +32,7 @@ Then open <http://localhost:8000>.
 python3 website/scripts/build_gallery.py        # gallery.json from semantic_meshes/*/meta.json
 python3 website/scripts/build_figures.py        # teaser/method SVGs (needs pdftocairo, FIGURES_DIR)
 python3 website/scripts/build_slide_figures.py  # multi-hypothesis/retrieval figures (needs VIDEO_DIR)
+python3 website/scripts/build_favicon.py        # favicons from the teaser's CAD Retrieval panel
 ```
 
 The figure scripts read sources from sibling folders of this repository by default

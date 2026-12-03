@@ -205,11 +205,6 @@ h1 .sub {
 .link-btn:hover { background: var(--accent); }
 .link-btn:active { transform: translateY(1px); }
 .link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.link-btn.is-soon {
-  background: transparent; color: var(--muted);
-  box-shadow: inset 0 0 0 1.5px var(--rule);
-}
-.link-btn.is-soon:hover { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .link-btn .soon {
   font-weight: 400; font-size: .8em; opacity: .85;
 }
