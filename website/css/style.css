@@ -271,6 +271,8 @@ a.cite:hover { color: var(--accent); text-decoration: underline; text-underline-
   margin: 0 0 12px; text-align: center;
   font-size: clamp(1.2rem, 2.6vw, 1.45rem); font-weight: 900; letter-spacing: -0.005em;
 }
+/* table titles: the size of the comparison panel titles, not of the subsection headings */
+.subsection .qt h3 { margin: 0 0 10px; font-size: .95rem; font-weight: 700; letter-spacing: 0; }
 .subsection a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .subsection a:hover { color: var(--fg); }
 .subsection .eq {
