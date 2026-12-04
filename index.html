@@ -137,7 +137,7 @@
         <div class="subsection">
           <h3 id="method-multihyp">Multi-Hypothesis Pose Estimation</h3>
           <p class="section-text">Since Head&nbsp;2 is trained with both annotated and random CADs, conditioning it on random ShapeNet <a class="cite" href="https://arxiv.org/abs/1512.03012" target="_blank" rel="noopener">(Chang et al., 2015)</a> CADs of the same category gives additional pose hypotheses without a probabilistic or generative model.</p>
-          <figure class="fig">
+          <figure class="fig fig-small">
             <img class="img-light" src="website/assets/multihyp-light.webp" alt="Multi-hypothesis pose estimation: Head 1 gives a CAD-free pose; Head 2 gives one pose per conditioning CAD, the retrieved chair and two random ShapeNet chairs" width="2400" height="1255" loading="lazy">
             <img class="img-dark" src="website/assets/multihyp-dark.webp" alt="" aria-hidden="true" width="2400" height="1255" loading="lazy">
           </figure>
@@ -146,7 +146,7 @@
         <div class="subsection">
           <h3 id="method-multiret">Multi-Hypothesis Retrieval</h3>
           <p class="section-text">Each object gets an embedding retrieval from Head&nbsp;1 and a geometric retrieval that places every candidate CAD with Head&nbsp;2's pose and compares it to the predicted depth points. Head&nbsp;2's match probability selects the more confident one, with no threshold and no extra training.</p>
-          <figure class="fig">
+          <figure class="fig fig-small">
             <img class="img-light" src="website/assets/retrieval-light.webp" alt="Multiple retrieval hypotheses for a chair: one CAD from the Head 1 embedding and one from depth points and the Head 2 pose; the correct one is auto-selected" width="2400" height="644" loading="lazy">
             <img class="img-dark" src="website/assets/retrieval-dark.webp" alt="" aria-hidden="true" width="2400" height="644" loading="lazy">
           </figure>
