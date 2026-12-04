@@ -35,6 +35,13 @@ python3 website/scripts/build_slide_figures.py  # multi-hypothesis/retrieval fig
 python3 website/scripts/build_favicon.py        # favicons from the teaser's CAD Retrieval panel
 ```
 
+The SCRREAM comparison meshes (`semantic_meshes/scrream_compare/`) are decimated copies of
+`semantic_meshes_v3/scrream_compare/` (about 200k to 50k triangles per object), to keep each frame under 10 MB:
+
+```bash
+python3 website/scripts/simplify_glb.py <src scene.glb> <dst scene.glb> 50000   # needs numpy, fast_simplification
+```
+
 The figure scripts read sources from sibling folders of this repository by default
 (`../arXiv__CADRoom3D/figures`, `../video`); override them with the environment variables above.
 

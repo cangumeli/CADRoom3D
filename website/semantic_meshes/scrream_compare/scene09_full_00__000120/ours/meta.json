@@ -1,0 +1,114 @@
+{
+ "source_scene": "/mnt/projects/phd/cangumeli/outputs/data_analysis/figures/scrream_comparison_diffcad/scenes/scene09_full_00__000120/scene.json",
+ "frame": "scene09_full_00__000120",
+ "width": 1132,
+ "height": 874,
+ "K": [
+  [
+   702.062988,
+   0.0,
+   566.0
+  ],
+  [
+   0.0,
+   701.938171,
+   437.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "cam_to_world_opencv": [
+  [
+   0.9938644129607627,
+   0.11060528310238359,
+   0.0,
+   0.0
+  ],
+  [
+   0.10535594276287111,
+   -0.9466954856850964,
+   -0.3044138346199234,
+   0.0
+  ],
+  [
+   -0.0336697783584188,
+   0.3025460770416648,
+   -0.9525398770088284,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "world": "gravity-aligned, +Y up, input camera at the origin, its horizontal forward = -Z, metres",
+ "post_processing": {
+  "source": "ours",
+  "plane_source": "pred",
+  "min_score": 0.5,
+  "classes": [
+   "wall",
+   "floor"
+  ],
+  "fill": true,
+  "wall_height_source": null,
+  "wall_height": null,
+  "frustum_fit": false,
+  "depth_far": null,
+  "seal_floor": false,
+  "plane_overlap": 0.05,
+  "penetration_resolve": null
+ },
+ "legend": {
+  "objects": {
+   "chair": "#c3e29b",
+   "sofa": "#b9d6ee",
+   "table": "#f4c3cd",
+   "cabinet": "#f4d98a",
+   "bookshelf": "#efe5a8",
+   "bed": "#cdbcec",
+   "bathtub": "#a6dfd6",
+   "display": "#cfd2dc",
+   "trash bin": "#f7c29a",
+   "file cabinet": "#f0cf78",
+   "washer": "#d9d9d9"
+  },
+  "other": "#dedede",
+  "structure": {
+   "wall": "#cbd8ee",
+   "floor": "#e8d3b6",
+   "ceiling": "#e3d7f0"
+  }
+ },
+ "items": [
+  {
+   "file": "objects/ours40_cabinet.ply",
+   "kind": "object",
+   "id": "ours40",
+   "category": "cabinet",
+   "cad": "02933112/scrream-scene09-cabinet-room_mension_2",
+   "colour": "#f4d98a"
+  },
+  {
+   "file": "objects/ours90_chair.ply",
+   "kind": "object",
+   "id": "ours90",
+   "category": "chair",
+   "cad": "03001627/scrream-scene09-chair-room_reed_black_color_frame_1",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/ours200_bookshelf.ply",
+   "kind": "object",
+   "id": "ours200",
+   "category": "bookshelf",
+   "cad": "02871439/scrream-scene09-shelf-room_wooden_big",
+   "colour": "#efe5a8"
+  }
+ ]
+}

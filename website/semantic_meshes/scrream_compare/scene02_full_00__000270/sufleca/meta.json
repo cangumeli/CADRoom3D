@@ -1,0 +1,122 @@
+{
+ "source_scene": "/mnt/projects/phd/cangumeli/outputs/data_analysis/figures/scrream_comparison_diffcad/scenes/scene02_full_00__000270/scene.json",
+ "frame": "scene02_full_00__000270",
+ "width": 1132,
+ "height": 874,
+ "K": [
+  [
+   702.062988,
+   0.0,
+   566.0
+  ],
+  [
+   0.0,
+   701.938171,
+   437.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "cam_to_world_opencv": [
+  [
+   0.9972712440641193,
+   -0.07382456070173236,
+   0.0,
+   0.0
+  ],
+  [
+   -0.06762997034544802,
+   -0.9135905994065978,
+   -0.4009718241809106,
+   0.0
+  ],
+  [
+   0.029601568773927993,
+   0.399877669935556,
+   -0.9160903864865262,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "world": "gravity-aligned, +Y up, input camera at the origin, its horizontal forward = -Z, metres",
+ "post_processing": {
+  "source": "sufleca",
+  "plane_source": "pred",
+  "min_score": 0.5,
+  "classes": [
+   "wall",
+   "floor"
+  ],
+  "fill": true,
+  "wall_height_source": null,
+  "wall_height": null,
+  "frustum_fit": false,
+  "depth_far": null,
+  "seal_floor": false,
+  "plane_overlap": 0.05,
+  "penetration_resolve": null
+ },
+ "legend": {
+  "objects": {
+   "chair": "#c3e29b",
+   "sofa": "#b9d6ee",
+   "table": "#f4c3cd",
+   "cabinet": "#f4d98a",
+   "bookshelf": "#efe5a8",
+   "bed": "#cdbcec",
+   "bathtub": "#a6dfd6",
+   "display": "#cfd2dc",
+   "trash bin": "#f7c29a",
+   "file cabinet": "#f0cf78",
+   "washer": "#d9d9d9"
+  },
+  "other": "#dedede",
+  "structure": {
+   "wall": "#cbd8ee",
+   "floor": "#e8d3b6",
+   "ceiling": "#e3d7f0"
+  }
+ },
+ "items": [
+  {
+   "file": "objects/sufleca85_chair.ply",
+   "kind": "object",
+   "id": "sufleca85",
+   "category": "chair",
+   "cad": "03001627/scrream-scene02-chair-office_soft_white_color_07222",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/sufleca119_chair.ply",
+   "kind": "object",
+   "id": "sufleca119",
+   "category": "chair",
+   "cad": "03001627/scrream-scene02-chair-office_soft_white_color_07223",
+   "colour": "#c3e29b"
+  },
+  {
+   "file": "objects/sufleca170_trash_bin.ply",
+   "kind": "object",
+   "id": "sufleca170",
+   "category": "trash bin",
+   "cad": "02747177/scrream-scene02-office_misc-blue_garbage_can",
+   "colour": "#f7c29a"
+  },
+  {
+   "file": "objects/sufleca204_table.ply",
+   "kind": "object",
+   "id": "sufleca204",
+   "category": "table",
+   "cad": "04379243/scrream-scene02-table-big_office_table_two_legs_grey_color_2",
+   "colour": "#f4c3cd"
+  }
+ ]
+}

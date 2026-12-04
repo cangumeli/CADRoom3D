@@ -453,5 +453,255 @@
     ]
    }
   ]
+ },
+ {
+  "id": "scene09_full_00__000120",
+  "image": "semantic_meshes/scrream_compare/scene09_full_00__000120/image.jpg",
+  "width": 1132,
+  "height": 874,
+  "K": [
+   [
+    702.062988,
+    0.0,
+    566.0
+   ],
+   [
+    0.0,
+    701.938171,
+    437.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.9938644129607627,
+    0.11060528310238359,
+    0.0,
+    0.0
+   ],
+   [
+    0.10535594276287111,
+    -0.9466954856850964,
+    -0.3044138346199234,
+    0.0
+   ],
+   [
+    -0.0336697783584188,
+    0.3025460770416648,
+    -0.9525398770088284,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "methods": [
+   {
+    "key": "ours",
+    "name": "CADRoom3D (Ours)",
+    "glb": "semantic_meshes/scrream_compare/scene09_full_00__000120/ours/scene.glb",
+    "categories": [
+     {
+      "name": "cabinet",
+      "colour": "#f4d98a",
+      "kind": "object"
+     },
+     {
+      "name": "chair",
+      "colour": "#c3e29b",
+      "kind": "object"
+     },
+     {
+      "name": "bookshelf",
+      "colour": "#efe5a8",
+      "kind": "object"
+     }
+    ]
+   },
+   {
+    "key": "sufleca",
+    "name": "SUFLECA",
+    "glb": "semantic_meshes/scrream_compare/scene09_full_00__000120/sufleca/scene.glb",
+    "cite": {
+     "text": "Ejaz et al., 2026",
+     "url": "https://arxiv.org/abs/2607.15058"
+    },
+    "categories": [
+     {
+      "name": "cabinet",
+      "colour": "#f4d98a",
+      "kind": "object"
+     },
+     {
+      "name": "chair",
+      "colour": "#c3e29b",
+      "kind": "object"
+     },
+     {
+      "name": "bookshelf",
+      "colour": "#efe5a8",
+      "kind": "object"
+     }
+    ]
+   },
+   {
+    "key": "diffcad",
+    "name": "DiffCAD",
+    "glb": "semantic_meshes/scrream_compare/scene09_full_00__000120/diffcad/scene.glb",
+    "cite": {
+     "text": "Gao et al., 2024",
+     "url": "https://arxiv.org/abs/2311.18610"
+    },
+    "categories": [
+     {
+      "name": "cabinet",
+      "colour": "#f4d98a",
+      "kind": "object"
+     },
+     {
+      "name": "chair",
+      "colour": "#c3e29b",
+      "kind": "object"
+     },
+     {
+      "name": "bookshelf",
+      "colour": "#efe5a8",
+      "kind": "object"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "scene02_full_00__000270",
+  "image": "semantic_meshes/scrream_compare/scene02_full_00__000270/image.jpg",
+  "width": 1132,
+  "height": 874,
+  "K": [
+   [
+    702.062988,
+    0.0,
+    566.0
+   ],
+   [
+    0.0,
+    701.938171,
+    437.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_to_world": [
+   [
+    0.9972712440641193,
+    -0.07382456070173236,
+    0.0,
+    0.0
+   ],
+   [
+    -0.06762997034544802,
+    -0.9135905994065978,
+    -0.4009718241809106,
+    0.0
+   ],
+   [
+    0.029601568773927993,
+    0.399877669935556,
+    -0.9160903864865262,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "methods": [
+   {
+    "key": "ours",
+    "name": "CADRoom3D (Ours)",
+    "glb": "semantic_meshes/scrream_compare/scene02_full_00__000270/ours/scene.glb",
+    "categories": [
+     {
+      "name": "chair",
+      "colour": "#c3e29b",
+      "kind": "object"
+     },
+     {
+      "name": "trash bin",
+      "colour": "#f7c29a",
+      "kind": "object"
+     },
+     {
+      "name": "table",
+      "colour": "#f4c3cd",
+      "kind": "object"
+     }
+    ]
+   },
+   {
+    "key": "sufleca",
+    "name": "SUFLECA",
+    "glb": "semantic_meshes/scrream_compare/scene02_full_00__000270/sufleca/scene.glb",
+    "cite": {
+     "text": "Ejaz et al., 2026",
+     "url": "https://arxiv.org/abs/2607.15058"
+    },
+    "categories": [
+     {
+      "name": "chair",
+      "colour": "#c3e29b",
+      "kind": "object"
+     },
+     {
+      "name": "trash bin",
+      "colour": "#f7c29a",
+      "kind": "object"
+     },
+     {
+      "name": "table",
+      "colour": "#f4c3cd",
+      "kind": "object"
+     }
+    ]
+   },
+   {
+    "key": "diffcad",
+    "name": "DiffCAD",
+    "glb": "semantic_meshes/scrream_compare/scene02_full_00__000270/diffcad/scene.glb",
+    "cite": {
+     "text": "Gao et al., 2024",
+     "url": "https://arxiv.org/abs/2311.18610"
+    },
+    "categories": [
+     {
+      "name": "chair",
+      "colour": "#c3e29b",
+      "kind": "object"
+     },
+     {
+      "name": "trash bin",
+      "colour": "#f7c29a",
+      "kind": "object"
+     },
+     {
+      "name": "table",
+      "colour": "#f4c3cd",
+      "kind": "object"
+     }
+    ]
+   }
+  ]
  }
 ]

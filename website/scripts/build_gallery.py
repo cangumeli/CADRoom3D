@@ -26,22 +26,24 @@ SCENES = [
     "phone/toilet1__bathroom",
 ]
 OURS = ("ours", "CADRoom3D (Ours)", None)
-# manifest: (folder under semantic_meshes, frames, methods as (folder, name, citation))
+# manifest: (frames as folders under semantic_meshes, methods as (folder, name, citation))
 COMPARISONS = {
-    "compare.json": ("scannet_compare", [
-        "scene0474_01__000900",
-        "scene0221_00__000600",
-        "scene0693_00__000600",
-        "scene0025_01__000500",
+    "compare.json": ([
+        "scannet_compare/scene0474_01__000900",
+        "scannet_compare/scene0221_00__000600",
+        "scannet_compare/scene0693_00__000600",
+        "scannet_compare/scene0025_01__000500",
+        "scrream_compare/scene09_full_00__000120",
+        "scrream_compare/scene02_full_00__000270",
     ], [
         OURS,
         ("sufleca", "SUFLECA", ("Ejaz et al., 2026", "https://arxiv.org/abs/2607.15058")),
         ("diffcad", "DiffCAD", ("Gao et al., 2024", "https://arxiv.org/abs/2311.18610")),
     ]),
-    "planes.json": ("planes_compare", [
-        "scene0488_00__000500",
-        "scene0645_00__001200",
-        "scene0086_01__000100",
+    "planes.json": ([
+        "planes_compare/scene0488_00__000500",
+        "planes_compare/scene0645_00__001200",
+        "planes_compare/scene0086_01__000100",
     ], [
         OURS,
         ("planercnn", "PlaneRCNN", ("Liu et al., 2019", "https://arxiv.org/abs/1812.04072")),
@@ -75,12 +77,11 @@ def scene_entry(rel):
     }
 
 
-def compare_entry(folder, frame, methods):
-    rel = f"{folder}/{frame}"
+def compare_entry(rel, methods):
     metas = {k: json.loads((MESHES / rel / k / "meta.json").read_text()) for k, _, _ in methods}
     m = metas["ours"]
     return {
-        "id": frame,
+        "id": Path(rel).name,
         "image": f"semantic_meshes/{rel}/image.jpg",
         "width": m["width"], "height": m["height"],
         "K": m["K"], "cam_to_world": m["cam_to_world_opencv"],
@@ -94,7 +95,7 @@ if __name__ == "__main__":
     out = [scene_entry(rel) for rel in SCENES]
     (ROOT / "gallery.json").write_text(json.dumps(out, indent=1) + "\n")
     print(len(out), "scenes")
-    for name, (folder, frames, methods) in COMPARISONS.items():
-        out = [compare_entry(folder, frame, methods) for frame in frames]
+    for name, (frames, methods) in COMPARISONS.items():
+        out = [compare_entry(rel, methods) for rel in frames]
         (ROOT / name).write_text(json.dumps(out, indent=1) + "\n")
         print(name, len(out), "frames")
