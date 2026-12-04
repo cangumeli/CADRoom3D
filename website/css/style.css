@@ -258,7 +258,6 @@ h1 .sub {
 .qt tbody td.grp-label { color: var(--muted); font-size: .8rem; font-weight: 700; padding-top: 10px; }
 .qt tr.ours td { background: color-mix(in srgb, var(--accent) 9%, transparent); font-weight: 700; }
 .qt td b { font-weight: 900; color: var(--accent); }
-.qt td u { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .qt-last { grid-column: 1 / -1; justify-self: center; width: max(calc(50% - 10px), min(100%, max-content)); }
 @media (max-width: 860px) { .qt-last { width: 100%; } }
 a.cite { color: var(--muted); text-decoration: none; font-weight: 400; white-space: nowrap; }

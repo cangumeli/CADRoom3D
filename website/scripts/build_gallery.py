@@ -14,11 +14,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MESHES = ROOT / "semantic_meshes"
 SCENES = [
-    "scannet/teaser_scene0549_00__000100",
-    "scannet/scene0356_02__000800",
     "scannet/scene0599_01__000400",
     "scannet/scene0645_02__000100",
     "scannet/scene0665_00__000100",
+    "scannet/teaser_scene0549_00__000100",
+    "scannet/scene0356_02__000800",
     "phone/kitchen5__kitchen",
     "phone/lab3__office_bankchairs",
     "phone/office3__office",
