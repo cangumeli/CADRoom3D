@@ -71,12 +71,12 @@
     ]
    },
    {
-    "key": "planercnn",
-    "name": "PlaneRCNN",
-    "glb": "semantic_meshes/planes_compare/scene0488_00__000500/planercnn/scene.glb",
+    "key": "planerectr",
+    "name": "PlaneRecTR++",
+    "glb": "semantic_meshes/planes_compare/scene0488_00__000500/planerectr/scene.glb",
     "cite": {
-     "text": "Liu et al., 2019",
-     "url": "https://arxiv.org/abs/1812.04072"
+     "text": "Shi et al., 2025",
+     "url": "https://arxiv.org/abs/2307.13756"
     },
     "categories": [
      {
@@ -97,12 +97,12 @@
     ]
    },
    {
-    "key": "planerectr",
-    "name": "PlaneRecTR++",
-    "glb": "semantic_meshes/planes_compare/scene0488_00__000500/planerectr/scene.glb",
+    "key": "planercnn",
+    "name": "PlaneRCNN",
+    "glb": "semantic_meshes/planes_compare/scene0488_00__000500/planercnn/scene.glb",
     "cite": {
-     "text": "Shi et al., 2025",
-     "url": "https://arxiv.org/abs/2307.13756"
+     "text": "Liu et al., 2019",
+     "url": "https://arxiv.org/abs/1812.04072"
     },
     "categories": [
      {
@@ -206,12 +206,12 @@
     ]
    },
    {
-    "key": "planercnn",
-    "name": "PlaneRCNN",
-    "glb": "semantic_meshes/planes_compare/scene0645_00__001200/planercnn/scene.glb",
+    "key": "planerectr",
+    "name": "PlaneRecTR++",
+    "glb": "semantic_meshes/planes_compare/scene0645_00__001200/planerectr/scene.glb",
     "cite": {
-     "text": "Liu et al., 2019",
-     "url": "https://arxiv.org/abs/1812.04072"
+     "text": "Shi et al., 2025",
+     "url": "https://arxiv.org/abs/2307.13756"
     },
     "categories": [
      {
@@ -242,12 +242,12 @@
     ]
    },
    {
-    "key": "planerectr",
-    "name": "PlaneRecTR++",
-    "glb": "semantic_meshes/planes_compare/scene0645_00__001200/planerectr/scene.glb",
+    "key": "planercnn",
+    "name": "PlaneRCNN",
+    "glb": "semantic_meshes/planes_compare/scene0645_00__001200/planercnn/scene.glb",
     "cite": {
-     "text": "Shi et al., 2025",
-     "url": "https://arxiv.org/abs/2307.13756"
+     "text": "Liu et al., 2019",
+     "url": "https://arxiv.org/abs/1812.04072"
     },
     "categories": [
      {
@@ -356,12 +356,12 @@
     ]
    },
    {
-    "key": "planercnn",
-    "name": "PlaneRCNN",
-    "glb": "semantic_meshes/planes_compare/scene0086_01__000100/planercnn/scene.glb",
+    "key": "planerectr",
+    "name": "PlaneRecTR++",
+    "glb": "semantic_meshes/planes_compare/scene0086_01__000100/planerectr/scene.glb",
     "cite": {
-     "text": "Liu et al., 2019",
-     "url": "https://arxiv.org/abs/1812.04072"
+     "text": "Shi et al., 2025",
+     "url": "https://arxiv.org/abs/2307.13756"
     },
     "categories": [
      {
@@ -387,12 +387,12 @@
     ]
    },
    {
-    "key": "planerectr",
-    "name": "PlaneRecTR++",
-    "glb": "semantic_meshes/planes_compare/scene0086_01__000100/planerectr/scene.glb",
+    "key": "planercnn",
+    "name": "PlaneRCNN",
+    "glb": "semantic_meshes/planes_compare/scene0086_01__000100/planercnn/scene.glb",
     "cite": {
-     "text": "Shi et al., 2025",
-     "url": "https://arxiv.org/abs/2307.13756"
+     "text": "Liu et al., 2019",
+     "url": "https://arxiv.org/abs/1812.04072"
     },
     "categories": [
      {

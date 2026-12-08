@@ -46,8 +46,8 @@ COMPARISONS = {
         "planes_compare/scene0086_01__000100",
     ], [
         OURS,
-        ("planercnn", "PlaneRCNN", ("Liu et al., 2019", "https://arxiv.org/abs/1812.04072")),
         ("planerectr", "PlaneRecTR++", ("Shi et al., 2025", "https://arxiv.org/abs/2307.13756")),
+        ("planercnn", "PlaneRCNN", ("Liu et al., 2019", "https://arxiv.org/abs/1812.04072")),
     ]),
 }
 
