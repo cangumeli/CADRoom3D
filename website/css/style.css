@@ -317,11 +317,6 @@ a.cite:hover { color: var(--accent); text-decoration: underline; text-underline-
 }
 
 .results { width: 100%; max-width: 1100px; margin: 88px auto 0; text-align: left; }
-.results > h2 { margin-bottom: 0; }
-.results .lead {
-  text-align: center; color: var(--muted);
-  margin: 12px auto 0; max-width: 680px; line-height: 1.5;
-}
 #gallery { margin-top: 32px; }
 #compare, #planes { margin-top: 20px; }
 .viewer {
